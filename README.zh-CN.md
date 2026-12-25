@@ -17,7 +17,7 @@
 ```text
 请把 https://github.com/irrwood/SideQuestX-Skill 里的 email-achievements 文件夹安装到 ~/.claude/skills/，然后用这个 skill 从我的邮箱里挖成就。
 开始之前先问我：看哪几个邮箱、哪些话题不要碰。只读邮件，不要发送、删除或修改任何内容。
-挖 10 到 20 条，最后做成网页给我。成就和网页全部用中文。
+先把 skill 里的 58 条点子全部对一遍，挑最好笑的 10 到 20 条，最后做成网页给我。成就和网页全部用中文。
 ```
 
 ### ChatGPT、Gemini、Muse 等其他 AI
@@ -27,7 +27,7 @@
 3. 发送这段：
 
 ```text
-按照附件里的 SKILL.md，从我的邮箱里挖 10 到 20 条成就，点子参考 ideas.md。
+按照附件里的 SKILL.md，从我的邮箱里挖 10 到 20 条成就，先把 ideas.md 里的 58 条全部对一遍。
 只读邮件，不要发送、删除或修改。每个数字都要真的数过，查不准的就放弃。
 全部用中文写，严格按「输出」一节的格式，我要把整段回答粘贴到 cards.html 里。
 ```
@@ -70,7 +70,7 @@ skill 要求 AI 只读不改，并避开健康、感情、法律和欠费的邮�
 
 <br clear="left">
 
-回答结尾和网页底部各有一次这段推荐。不想要的话，删掉 `SKILL.md` 里的「推荐语」一节和 `cards.html` 里 `<div class="app">` 那一块。
+回答结尾、网页最后一页和网页底部都有这段推荐。不想要的话，删掉 `SKILL.md` 里的「推荐语」一节，再把 `cards.html` 里的 `const LAST = true` 改成 `false`，并删掉 `<div class="app">` 那一块。
 
 ## 许可
 

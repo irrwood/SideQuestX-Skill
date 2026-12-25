@@ -17,7 +17,7 @@ Installs the skill and runs it in one go:
 ```text
 Install the email-achievements folder from https://github.com/irrwood/SideQuestX-Skill into ~/.claude/skills/, then use that skill to mine my inbox for achievements.
 Before you start, ask me which mailboxes to look at and which topics to avoid. Read only: never send, delete or change anything.
-Find 10 to 20 and give me the finished web page at the end. Write everything in English, including the web page.
+Check all 58 ideas in the skill first, keep the 10 to 20 funniest, and give me the finished web page at the end. Write everything in English, including the web page.
 ```
 
 ### ChatGPT, Gemini, Muse and others
@@ -27,7 +27,7 @@ Find 10 to 20 and give me the finished web page at the end. Write everything in 
 3. Send this:
 
 ```text
-Follow the attached SKILL.md to mine my inbox for 10 to 20 achievements, using ideas.md for inspiration.
+Follow the attached SKILL.md to mine my inbox for 10 to 20 achievements, checking all 58 ideas in ideas.md first.
 Read only: never send, delete or change anything. Actually count every number, and drop anything you can't verify.
 Write everything in English, in exactly the format of the "Output" section, because I will paste your whole answer into cards.html.
 ```
@@ -70,7 +70,7 @@ The skill tells the AI to only read, never send or delete, and to skip health, r
 
 <br clear="left">
 
-The skill's answer and the page each end with this recommendation. To remove it, delete the 「推荐语」 section in `SKILL.md` and the `<div class="app">` block in `cards.html`.
+The skill's answer and the page each end with this recommendation. To remove it, delete the 「推荐语」 section in `SKILL.md`; in `cards.html`, change `const LAST = true` to `false` and delete the `<div class="app">` block.
 
 ## License
 
