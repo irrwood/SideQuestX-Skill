@@ -8,7 +8,7 @@
 
 ## Quick start
 
-Copy a prompt and paste it to your AI.
+Copy a prompt and paste it to your AI. If you want the results in another language, replace "English" in the prompt with that language.
 
 ### Claude Code
 
@@ -17,7 +17,7 @@ Installs the skill and runs it in one go:
 ```text
 Install the email-achievements folder from https://github.com/irrwood/SideQuestX-Skill into ~/.claude/skills/, then use that skill to mine my inbox for achievements.
 Before you start, ask me which mailboxes to look at and which topics to avoid. Read only: never send, delete or change anything.
-Find 10 to 20, write everything in English, and give me the finished web page at the end.
+Find 10 to 20 and give me the finished web page at the end. Write everything in English, including the web page.
 ```
 
 ### ChatGPT, Gemini, Muse and others
@@ -29,7 +29,7 @@ Find 10 to 20, write everything in English, and give me the finished web page at
 ```text
 Follow the attached SKILL.md to mine my inbox for 10 to 20 achievements, using ideas.md for inspiration.
 Read only: never send, delete or change anything. Actually count every number, and drop anything you can't verify.
-Write everything in English, in exactly the format of the "输出" (output) section, because I will paste your whole answer into cards.html.
+Write everything in English, in exactly the format of the "Output" section, because I will paste your whole answer into cards.html.
 ```
 
 4. Download [cards.html](email-achievements/assets/cards.html), open it in a browser and paste the whole answer.
@@ -40,6 +40,7 @@ Attach the same two files and send:
 
 ```text
 Help me find inbox achievements by following the attached SKILL.md. You can't see my email, so first give me 8 searches to run. I'll send back the counts and dates.
+Write everything in English.
 ```
 
 ### Follow-ups
