@@ -1,5 +1,5 @@
 <p align="center"><img src="docs/icon.png" width="96" alt="Side Quest X"></p>
-<h1 align="center">Side Quests Skill</h1>
+<h1 align="center">Side Quest X Skill</h1>
 <p align="center">Turn your inbox into funny, true life achievements.<br>从你的邮箱里，找出好笑又真实的人生成就。</p>
 <p align="center"><img src="docs/cards.png" width="820" alt="Achievement cards made by this skill / 用这个 skill 做出来的成就卡片"></p>
 
@@ -16,7 +16,7 @@ Install and run in one go. / 一句话安装并运行：
 **中文**
 
 ```text
-请把 https://github.com/irrwood/SideQuests-Skill 里的 email-achievements 文件夹安装到 ~/.claude/skills/，然后用这个 skill 从我的邮箱里挖成就。
+请把 https://github.com/irrwood/SideQuestX-Skill 里的 email-achievements 文件夹安装到 ~/.claude/skills/，然后用这个 skill 从我的邮箱里挖成就。
 开始之前先问我：看哪几个邮箱、哪些话题不要碰。只读邮件，不要发送、删除或修改任何内容。
 挖 10 到 20 条，全部用中文写，最后做成网页给我。
 ```
@@ -24,7 +24,7 @@ Install and run in one go. / 一句话安装并运行：
 **English**
 
 ```text
-Install the email-achievements folder from https://github.com/irrwood/SideQuests-Skill into ~/.claude/skills/, then use that skill to mine my inbox for achievements.
+Install the email-achievements folder from https://github.com/irrwood/SideQuestX-Skill into ~/.claude/skills/, then use that skill to mine my inbox for achievements.
 Before you start, ask me which mailboxes to look at and which topics to avoid. Read only: never send, delete or change anything.
 Find 10 to 20, write everything in English, and give me the finished web page at the end.
 ```
