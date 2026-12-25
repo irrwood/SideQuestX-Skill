@@ -5,9 +5,12 @@
     python3 make_cards.py --words                          列出已有的语言，并打印英文界面文字，用来翻译
     python3 make_cards.py achievements.txt out.html --lang sv --ui sv.json
 
-成就.txt 就是 SKILL.md「输出」里那种文字。--lang 是用户的语言；网页没有这种语言时，用 --ui 给一份翻译好的界面文字。
+成就.txt 就是 SKILL.md「输出」里那种文字。还没有代码的成就会领到一个，写回这个文件的标题末尾，再跑一次也不会变。
+--lang 是用户的语言；网页没有这种语言时，用 --ui 给一份翻译好的界面文字。
 """
 import argparse, json, os, re, sys
+
+from new_code import mint, valid
 
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 parser.add_argument('source', nargs='?')
@@ -63,6 +66,42 @@ ranks = {rank for one in [*words.values(), *([ui] if ui else [])] for rank in on
 found = re.findall(r'^.+[【\[(（]\s*(?:%s)\s*[】\])）]' % '|'.join(map(re.escape, ranks)), text, re.M | re.I)
 if not found:
     sys.exit('没认出成就。每一枚的第一行要像：🔑 忘记密码大师【稀有】')
+# 每一枚的代码：写了的要对；没写的，清单里同名的用清单的，其余现发一个
+known_codes = json.loads(re.search(r'<script type="application/json" id="codes">(.*?)</script>', html, re.S)[1])
+plain = lambda name: re.sub(r'''[\s·・,，.。、!！'’"“”「」\-—]''', '', name.lower())
+known_codes = {plain(name): code for name, code in known_codes.items()}
+tag = re.compile(r'\s*\[(?:码|碼|code)[:：]\s*([^\]]*)\]', re.I)
+head = re.compile(r'^(.+)[【\[(（]\s*(?:%s)\s*[】\])）]' % '|'.join(map(re.escape, ranks)), re.I)
+lines = text.split('\n')
+starts = [i for i, line in enumerate(lines) if head.match(line)]
+codes, bad = {}, []
+for i, end in zip(starts, starts[1:] + [len(lines)]):
+    said = [code.strip().lower() for line in lines[i:end] for code in tag.findall(line)]
+    if not said:
+        continue
+    title = lines[i].strip()
+    if len(set(said)) > 1 or not valid(said[0]):
+        bad.append('代码抄错了：%s。清单里的照抄 ideas.md，自己想的不要写代码，脚本会发' % title)
+    elif said[0] in codes.values():
+        bad.append('和前面的代码重复了：' + title)
+    codes[i] = said[0]
+if bad:
+    sys.exit('\n'.join(bad))
+new = 0
+for i in starts:
+    if i in codes:
+        continue
+    title = re.sub(r'\*\*|__|`', '', head.match(lines[i])[1])
+    title = re.sub(r'^\s*(?:[>#]+\s*|[-*•]\s+|\d{1,2}[.)、]\s+)+', '', title)
+    name = plain(re.sub(r'^[^\w「『“"《]+', '', title))    # 去掉开头的 emoji
+    code = known_codes.get(name)
+    codes[i] = code if code and code not in codes.values() else mint()
+    lines[i] = '%s [码:%s]' % (lines[i].rstrip(), codes[i])
+    new += 1
+if new:
+    text = '\n'.join(lines)
+    with open(args.source, 'w', encoding='utf-8') as f:
+        f.write(text)
 if args.lang:
     text = '[lang:%s]\n%s' % (args.lang if ui else known(args.lang), text)
 # 内容放在 script 里，「</script」和「<!--」会把它提前截断：拆开
@@ -74,3 +113,5 @@ if ui:
 with open(args.output, 'w', encoding='utf-8') as f:
     f.write(html)
 print('%d 枚成就 → %s' % (len(found), args.output))
+if new:
+    print('新写了 %d 个代码到 %s，留着它：以后重做网页用它，代码才不会变' % (new, args.source))
