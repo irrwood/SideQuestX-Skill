@@ -2,7 +2,7 @@
 
 大多从真的邮箱里挖出来过，好笑是试过的。怎么数见 `SKILL.md`。
 
-- **58 条全部对一遍，不要只挑几条。** 每一类先跑「搜」那一行，一次搜索能同时对上好几条。★ 是最好笑的，先查。
+- **70 条全部对一遍，不要只挑几条。** 每一类先跑「搜」那一行，一次搜索能同时对上好几条。★ 是最好笑的，先查。
 - **对上了就用这里的名字、那句话和图**，不要改成更平淡的说法。只有用户的事比这里更具体时才改，比如他是每周二点外卖，就叫「周二外卖教」。
 - **差一点也别扔。** 门槛是参考：要 10 封只有 6 封，看看同一类里有没有更低的一条，或者降一档品阶照用。数字写真的，名字里带数字的跟着改（「一千封未读」只有 600 封，就叫「六百封未读」）。条件里的事根本没发生，才算没对上。
 - 用别的语言写时，★ 的英文说法在最后，其他的照着同样的语气重写。图的键不翻译。
@@ -124,6 +124,25 @@
 | 四十个站名 | 坐火车去过 40 个以上不同的地方 | 报站员的词你都会背了。 | legendary | `train-tickets` |
 | 机场常客 | 一年里买过 5 次以上去机场的火车票 | 有一半的旅行是在去机场的路上。 | rare | `airport-train` |
 
+## 机票、酒店和远门
+
+**搜**：`flight confirmation`、`boarding pass`、`check-in`、`itinerary`、`机票`、`登机牌`、`hotel`、`reservation`、`your stay`、`酒店`、`入住`，加上 Booking.com、Airbnb、Agoda、携程和用户常坐的航空公司；再搜 `delayed`、`schedule change`、`cancelled`、`compensation`、`延误`、`取消`。**按行程列一张表**：订的时间、出发时间、目的地、住哪、改过几次。订了不等于去了，被取消的单独标出来。
+
+| 名字 | 条件 | 那句话 | 品阶 | 图 |
+|---|---|---|---|---|
+| ★ 早班机受害者 | 订过 3 次以上早上 7 点前起飞的航班 | 票是便宜的，闹钟是凌晨三点的。 | epic | `alarm` |
+| ★ 说走就走 | 订票到起飞不到 24 小时 | 行李是在脑子里收的。 | epic | `suitcase` |
+| ★ 一日跨国 | 当天往返另一个国家 | 出国一趟，晚饭回家吃。 | legendary | `flight` |
+| ★ 还没出发先换三家 | 同一趟行程的酒店退了又订 3 次以上 | 人还没出发，酒店已经换了三家。 | epic | `calendar` |
+| ★ 延误收藏家 | 5 封以上航班或火车延误、改时间的通知 | 候车厅的椅子你都试坐过。 | rare | `hourglass` |
+| ★ 订了，没去 | 取消过 3 次以上整趟行程 | 差点去过的地方，也算见过世面。 | rare | `place` |
+| ★ 一晚情分 | 只住了一晚，收到 3 封以上催评价的邮件 | 你住了一晚，它惦记了一个月。 | common | `newsletter` |
+| ★ 自带雨水 | 3 次以上旅行，到的那天当地都在下雨（要对天气） | 天气预报可以参考你的订单。 | encounter | `rain` |
+| 同城住遍 | 在同一座城市订过 3 家以上不同的酒店 | 再住下去就该租房了。 | rare | `home` |
+| 晚点有价 | 延误申诉成功，拿到过赔偿 | 等的那三小时，终于有了价格。 | encounter | `savings` |
+| 护照很忙 | 一年里订过 5 个以上国家的机票或酒店 | 护照比你本人更有见识。 | legendary | `passport` |
+| 机票观望团 | 同一条航线收到 10 封以上降价提醒，一直没买 | 目的地还在原地等你。 | epic | `binoculars` |
+
 ## 求职、演出、祝福
 
 **搜**：`application received`、`thank you for applying`、`申请已收到`、`your tickets`、`happy birthday`、`生日快乐`、`year in review`、`wrapped`、`年度回顾`。
@@ -171,3 +190,11 @@
 | `last-minute` | 最后一分钟上车 | Last-Minute Boarding | Perfect timing, terrible for the heart. |
 | `same-place` | 又是这里 | Here Again | One more visit and you owe them rent. |
 | `birthday` | 一年过两次生日 | Two Birthdays a Year | Celebrated twice. Aged once. |
+| `alarm` | 早班机受害者 | Red-Eye Bargain Hunter | The ticket was cheap. The 3 a.m. alarm wasn't. |
+| `suitcase` | 说走就走 | Packed in Your Head | Booked today, boarding tomorrow. |
+| `flight` | 一日跨国 | Abroad, Back by Dinner | You crossed a border and slept in your own bed. |
+| `calendar` | 还没出发先换三家 | Three Hotels Before Takeoff | The trip hadn't started. The indecision had. |
+| `hourglass` | 延误收藏家 | Delay Collector | You have a favourite seat in every waiting room. |
+| `place` | 订了，没去 | Almost Been There | A well-travelled person, in theory. |
+| `newsletter` | 一晚情分 | One-Night Stay | You checked out. They never did. |
+| `rain` | 自带雨水 | Brings the Rain | Forecasters could just check your bookings. |
