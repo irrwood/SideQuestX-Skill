@@ -8,53 +8,25 @@
 
 ## Quick start
 
-Copy a prompt and paste it to your AI. If you want the results in another language, replace "English" in the prompt with that language.
-
-### Claude Code
-
-Installs the skill and runs it in one go:
+**1. Send this to an AI that can read your email and open web pages:**
 
 ```text
-Install the email-achievements folder from https://github.com/irrwood/SideQuestX-Skill into ~/.claude/skills/, then use that skill to mine my inbox for achievements.
+Read email-achievements/SKILL.md in https://github.com/irrwood/SideQuestX-Skill and follow it to mine my inbox for achievements.
 Before you start, ask me which mailboxes to look at and which topics to avoid. Read only: never send, delete or change anything.
-Check all 70 ideas in the skill first, keep every one that is true and funny, with no limit on how many, and give me the finished web page at the end. Write everything in English, including the web page.
+Keep every one that is true and funny, with no limit on how many. Write everything in English.
+Don't build a web page. Put all the achievements in one code block, in exactly the format of the "Output" section. I will paste it into https://irrwood.github.io/SideQuestX-Skill/
 ```
 
-### Muse, Dot and other AIs that can open web pages
+**2. Paste its answer into the [generator](https://irrwood.github.io/SideQuestX-Skill/).** You'll see every card right away. "Copy my link" there makes a private link that opens the first 30.
 
-Nothing to install. Connect your email and send:
+Want another language? Open the generator: it gives you the prompt in the language of your browser, from the 11 built in. For any other language, change "English" in the prompt.
 
-```text
-Read SKILL.md, references/ideas.md and references/rules.json from https://github.com/irrwood/SideQuestX-Skill/tree/main/email-achievements, then references/platforms.md for notes on where you run, and follow them to mine my inbox for achievements.
-Read only: never send, delete or change anything. Look for coincidences first, big counts last. Mark anything you can't prove from an email as "not enough evidence" and leave it out.
-Keep every one that is true and funny, with no limit on how many. Save an archive so we can revise it or check only new mail later. Write everything in English, and give me the web page in a form only I can open.
-```
+### If it doesn't fit your AI
 
-If your Muse has a `~/workspace/custom-skills/` folder, ask it to put the `email-achievements` folder there. After that, "mine my inbox for achievements" is enough.
-
-### Any other AI
-
-
-1. Connect your email.
-2. Attach [SKILL.md](email-achievements/SKILL.md) and [ideas.md](email-achievements/references/ideas.md). They are written in Chinese; the AI answers in your language.
-3. Send this:
-
-```text
-Follow the attached SKILL.md to mine my inbox for as many true, funny achievements as you can find, with no limit, checking all 70 ideas in ideas.md first.
-Read only: never send, delete or change anything. Actually count every number, and drop anything you can't verify.
-Write everything in English, in exactly the format of the "Output" section, because I will paste your whole answer into cards.html.
-```
-
-4. Download [cards.html](email-achievements/assets/cards.html), open it in a browser and paste the whole answer.
-
-### No email connection
-
-Attach the same two files and send:
-
-```text
-Help me find inbox achievements by following the attached SKILL.md. You can't see my email, so first give me 8 searches to run. I'll send back the counts and dates.
-Write everything in English.
-```
+- **It can't open web pages**: attach [SKILL.md](email-achievements/SKILL.md), [ideas.md](email-achievements/references/ideas.md) and [rules.json](email-achievements/references/rules.json), and replace the first line with "Follow the attached SKILL.md to mine my inbox for achievements."
+- **It can't read your email**: add "You can't see my email, so first give me 8 searches to run. I'll send back the counts and dates."
+- **Claude Code**: add "First install the email-achievements folder into ~/.claude/skills/." After that, "mine my inbox for achievements" is enough.
+- **You want an offline file**: replace the last line with "Make the web page with the skill's own template, assets/cards.html. Don't design your own or change its style. Give me the HTML file."
 
 ### Follow-ups
 
@@ -68,7 +40,7 @@ Write everything in English.
 
 ## The page
 
-One achievement at a time, with the whole collection below. Each one can be saved as an image. Your achievements stay in the file and are never uploaded. When online, the page loads sharper pictures from this repo, so GitHub can see your IP address and which of the generic pictures were requested, but nothing from your email. Offline it uses the built-in ones. For a page that never connects, ask for `--offline`. Where scripts can't run, such as some chat previews, it shows a plain list with every achievement and picture.
+One achievement at a time, with the whole collection below. Each one can be saved as an image. Your achievements stay on your device and are never uploaded. A private link keeps them after the `#`, a part browsers don't send to the server, but anyone who has the link can read it. The page loads its fonts and pictures from GitHub, so GitHub can see your IP address and which of the generic pictures were requested, but nothing from your email. An HTML file made by your AI also works offline; for one that never connects, ask for `--offline`. Where scripts can't run, such as some chat previews, it shows a plain list with every achievement and picture.
 
 ## Languages
 
