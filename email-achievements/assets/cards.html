@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <!-- 只能连一个地方：公开仓库里的高清配图。成就的文字发不出去，连不上就用内嵌的图 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob: https://raw.githubusercontent.com/irrwood/SideQuestX-Skill/7459c45de87c6e408db5a7eea9950bd2cf69345d/art/; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob: https://raw.githubusercontent.com/irrwood/SideQuestX-Skill/1a9c0af7000a4daf2a2a502fce192a54f181968c/art/; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Side Quest X</title>
 <style>
 /* 排版照着 Side Quest X：首页那一页、图鉴、导出的分享图 */
@@ -330,7 +330,7 @@ function dress(list) {
 }
 
 // ---- 高清配图：先显示内嵌的，联网时换成大图。只取通用的图，不带 cookie 和来源；断网、被拦、太慢都不影响
-const HD = 'https://raw.githubusercontent.com/irrwood/SideQuestX-Skill/7459c45de87c6e408db5a7eea9950bd2cf69345d/art/'
+const HD = 'https://raw.githubusercontent.com/irrwood/SideQuestX-Skill/1a9c0af7000a4daf2a2a502fce192a54f181968c/art/'
 async function fetchBig(egg) {
   if (!HD || !egg.art) return null
   try {
