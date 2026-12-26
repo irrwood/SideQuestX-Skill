@@ -1,123 +1,134 @@
 {
  "zh-Hans": {
   "pasteTitle": "邮箱成就生成器",
-  "pasteSub": "把提示词发给能看你邮箱的 AI，再把它的回答粘贴到这里。内容只在这台设备上处理，不会上传。",
+  "pasteSub": "把提示词发给能看你邮箱的 AI，它会给你一个点开就能看的链接。链接打不开，就把它写的文字粘贴到这里。内容只在这台设备上处理，不会上传。",
   "copyPrompt": "复制提示词",
   "link": "复制专属链接",
   "linkNote": "内容都在链接里，不经过服务器。拿到链接的人都能看到全部成就。",
   "long": "成就较多，链接很长，有些聊天软件会截断。发出去之前先自己点开试试。",
   "broken": "这个链接不完整，可能被截断了。请粘贴原来的文字。",
-  "prompt": "请读 https://github.com/irrwood/SideQuestX-Skill 里的 email-achievements/SKILL.md，照着做，从我的邮箱里挖成就。\n开始前先问我看哪几个邮箱、哪些话题不要碰。只读邮件，不要发送、删除或修改。\n真实又好笑的全部留下，不限数量。全部用中文写。\n不用做网页。严格按「输出」一节的格式，把全部成就放进一个代码块给我，我会粘贴到 https://irrwood.github.io/SideQuestX-Skill/",
-  "part": "链接里只带最前面的 {n} 枚，这一页仍显示全部 {all} 枚。"
+  "prompt": "请读 https://github.com/irrwood/SideQuestX-Skill 里的 email-achievements/SKILL.md，照着做，从我的邮箱里挖成就。\n开始前先问我看哪几个邮箱、哪些话题不要碰。只读邮件，不要发送、删除或修改。\n真实又好笑的全部留下，不限数量。全部用中文写。\n不用做网页。照「给用户一个链接」一节，把成就写成一个能直接点开的链接给我，全部文字放在链接下面的一个代码块里。",
+  "part": "链接里只带最前面的 {n} 枚，这一页仍显示全部 {all} 枚。",
+  "partial": "这个链接有一部分没读出来，可能少了几枚。想看全部，让 AI 把文字发给你，再粘贴到这里。"
  },
  "zh-Hant": {
   "pasteTitle": "信箱成就產生器",
-  "pasteSub": "把提示詞傳給能看你信箱的 AI，再把它的回答貼到這裡。內容只在這台裝置上處理，不會上傳。",
+  "pasteSub": "把提示詞傳給能看你信箱的 AI，它會給你一個點開就能看的連結。連結打不開，就把它寫的文字貼到這裡。內容只在這台裝置上處理，不會上傳。",
   "copyPrompt": "複製提示詞",
   "link": "複製專屬連結",
   "linkNote": "內容都在連結裡，不經過伺服器。拿到連結的人都能看到全部成就。",
   "long": "成就較多，連結很長，有些聊天軟體會截斷。傳出去之前先自己點開試試。",
   "broken": "這個連結不完整，可能被截斷了。請貼上原來的文字。",
-  "prompt": "請讀 https://github.com/irrwood/SideQuestX-Skill 裡的 email-achievements/SKILL.md，照著做，從我的信箱裡挖成就。\n開始前先問我看哪幾個信箱、哪些話題不要碰。只讀郵件，不要傳送、刪除或修改。\n真實又好笑的全部留下，不限數量。全部用繁體中文寫。\n不用做網頁。嚴格按「輸出」一節的格式，把全部成就放進一個程式碼區塊給我，我會貼到 https://irrwood.github.io/SideQuestX-Skill/",
-  "part": "連結裡只帶最前面的 {n} 枚，這一頁仍顯示全部 {all} 枚。"
+  "prompt": "請讀 https://github.com/irrwood/SideQuestX-Skill 裡的 email-achievements/SKILL.md，照著做，從我的信箱裡挖成就。\n開始前先問我看哪幾個信箱、哪些話題不要碰。只讀郵件，不要傳送、刪除或修改。\n真實又好笑的全部留下，不限數量。全部用繁體中文寫。\n不用做網頁。照「给用户一个链接」一節，把成就寫成一個能直接點開的連結給我，全部文字放在連結下面的一個程式碼區塊裡。",
+  "part": "連結裡只帶最前面的 {n} 枚，這一頁仍顯示全部 {all} 枚。",
+  "partial": "這個連結有一部分沒讀出來，可能少了幾枚。想看全部，請 AI 把文字傳給你，再貼到這裡。"
  },
  "en": {
   "pasteTitle": "Inbox Achievements",
-  "pasteSub": "Send the prompt to an AI that can read your email, then paste its answer here. Everything is processed on this device and never uploaded.",
+  "pasteSub": "Send the prompt to an AI that can read your email, and it gives you a link that opens your cards. If the link doesn't work, paste its text here. Everything is processed on this device and never uploaded.",
   "copyPrompt": "Copy the prompt",
   "link": "Copy my link",
   "linkNote": "Everything is inside the link and never reaches a server. Anyone with the link can see all of it.",
   "long": "This is a long link and some chat apps may cut it off. Open it yourself before you share it.",
   "broken": "This link is incomplete. It may have been cut off. Paste the original text instead.",
-  "prompt": "Read email-achievements/SKILL.md in https://github.com/irrwood/SideQuestX-Skill and follow it to mine my inbox for achievements.\nBefore you start, ask me which mailboxes to look at and which topics to avoid. Read only: never send, delete or change anything.\nKeep every one that is true and funny, with no limit on how many. Write everything in English.\nDon't build a web page. Put all the achievements in one code block, in exactly the format of the \"Output\" section. I will paste it into https://irrwood.github.io/SideQuestX-Skill/",
-  "part": "The link carries the first {n}. This page still shows all {all}."
+  "prompt": "Read email-achievements/SKILL.md in https://github.com/irrwood/SideQuestX-Skill and follow it to mine my inbox for achievements.\nBefore you start, ask me which mailboxes to look at and which topics to avoid. Read only: never send, delete or change anything.\nKeep every one that is true and funny, with no limit on how many. Write everything in English.\nDon't build a web page. Follow the section \"给用户一个链接 / Link\" to give me the achievements as one link I can tap, with the full text in a code block below it.",
+  "part": "The link carries the first {n}. This page still shows all {all}.",
+  "partial": "Part of this link couldn't be read, so some may be missing. To see them all, ask the AI for the text and paste it here."
  },
  "ja": {
   "pasteTitle": "メール実績メーカー",
-  "pasteSub": "メールを読める AI にプロンプトを送り、その回答をここに貼り付けてください。内容はこの端末で処理され、アップロードされません。",
+  "pasteSub": "メールを読める AI にプロンプトを送ると、開くだけで見られるリンクが届きます。開けないときは、AI が書いた文章をここに貼り付けてください。内容はこの端末で処理され、アップロードされません。",
   "copyPrompt": "プロンプトをコピー",
   "link": "専用リンクをコピー",
   "linkNote": "内容はすべてリンクの中にあり、サーバーには送られません。リンクを知っている人は全員、すべての実績を見られます。",
   "long": "リンクが長いため、アプリによっては途中で切れます。送る前に自分で開いて確認してください。",
   "broken": "リンクが不完全です。途中で切れた可能性があります。元の文章を貼り付けてください。",
-  "prompt": "https://github.com/irrwood/SideQuestX-Skill の email-achievements/SKILL.md を読み、その手順どおりに私のメールから実績を見つけてください。\n始める前に、どのメールボックスを見るか、避ける話題は何かを聞いてください。読み取りだけで、送信・削除・変更はしないでください。\n事実で面白いものは、数を制限せずすべて残してください。すべて日本語で書いてください。\nウェブページは作らないでください。「Output」の形式を厳密に守り、すべての実績を1つのコードブロックにまとめてください。https://irrwood.github.io/SideQuestX-Skill/ に貼り付けます。",
-  "part": "リンクに入るのは最初の {n} 個です。このページでは全 {all} 個を表示します。"
+  "prompt": "https://github.com/irrwood/SideQuestX-Skill の email-achievements/SKILL.md を読み、その手順どおりに私のメールから実績を見つけてください。\n始める前に、どのメールボックスを見るか、避ける話題は何かを聞いてください。読み取りだけで、送信・削除・変更はしないでください。\n事実で面白いものは、数を制限せずすべて残してください。すべて日本語で書いてください。\nウェブページは作らないでください。「给用户一个链接 / Link」の節に従い、タップして開けるリンクを1つ作り、その下のコードブロックに全文を入れてください。",
+  "part": "リンクに入るのは最初の {n} 個です。このページでは全 {all} 個を表示します。",
+  "partial": "リンクの一部を読み取れず、いくつか欠けている可能性があります。すべて見るには、AI に文章で出してもらい、ここに貼り付けてください。"
  },
  "ko": {
   "pasteTitle": "메일함 업적 만들기",
-  "pasteSub": "메일을 읽을 수 있는 AI에게 프롬프트를 보내고, 답변을 여기에 붙여넣으세요. 내용은 이 기기에서만 처리되며 업로드되지 않습니다.",
+  "pasteSub": "메일을 읽을 수 있는 AI에게 프롬프트를 보내면 바로 열어 볼 수 있는 링크를 줍니다. 링크가 열리지 않으면 AI가 쓴 텍스트를 여기에 붙여넣으세요. 내용은 이 기기에서만 처리되며 업로드되지 않습니다.",
   "copyPrompt": "프롬프트 복사",
   "link": "전용 링크 복사",
   "linkNote": "모든 내용은 링크 안에 있으며 서버로 전송되지 않습니다. 링크를 가진 사람은 누구나 모든 업적을 볼 수 있습니다.",
   "long": "링크가 길어 일부 채팅 앱에서 잘릴 수 있습니다. 보내기 전에 직접 열어 확인하세요.",
   "broken": "링크가 불완전합니다. 중간에 잘렸을 수 있습니다. 원래 텍스트를 붙여넣으세요.",
-  "prompt": "https://github.com/irrwood/SideQuestX-Skill 의 email-achievements/SKILL.md를 읽고 그대로 따라 내 메일함에서 업적을 찾아 줘.\n시작하기 전에 어떤 메일함을 볼지, 피할 주제는 무엇인지 물어봐 줘. 읽기만 하고 보내기, 삭제, 변경은 하지 마.\n사실이면서 재미있는 것은 개수 제한 없이 모두 남겨 줘. 전부 한국어로 써 줘.\n웹페이지는 만들지 마. \"Output\" 형식을 정확히 지켜 모든 업적을 하나의 코드 블록에 넣어 줘. https://irrwood.github.io/SideQuestX-Skill/ 에 붙여넣을 거야.",
-  "part": "링크에는 앞의 {n}개만 담깁니다. 이 페이지에는 전체 {all}개가 표시됩니다."
+  "prompt": "https://github.com/irrwood/SideQuestX-Skill 의 email-achievements/SKILL.md를 읽고 그대로 따라 내 메일함에서 업적을 찾아 줘.\n시작하기 전에 어떤 메일함을 볼지, 피할 주제는 무엇인지 물어봐 줘. 읽기만 하고 보내기, 삭제, 변경은 하지 마.\n사실이면서 재미있는 것은 개수 제한 없이 모두 남겨 줘. 전부 한국어로 써 줘.\n웹페이지는 만들지 마. \"给用户一个链接 / Link\" 부분대로 눌러서 바로 열 수 있는 링크 하나로 만들어 주고, 전체 텍스트는 그 아래 코드 블록에 넣어 줘.",
+  "part": "링크에는 앞의 {n}개만 담깁니다. 이 페이지에는 전체 {all}개가 표시됩니다.",
+  "partial": "링크 일부를 읽지 못해 몇 개가 빠졌을 수 있습니다. 모두 보려면 AI에게 텍스트를 받아 여기에 붙여넣으세요."
  },
  "es": {
   "pasteTitle": "Logros del correo",
-  "pasteSub": "Envía el prompt a una IA que pueda leer tu correo y pega aquí su respuesta. Todo se procesa en este dispositivo y no se sube nada.",
+  "pasteSub": "Envía el prompt a una IA que pueda leer tu correo y te dará un enlace que abre tus tarjetas. Si el enlace no funciona, pega aquí su texto. Todo se procesa en este dispositivo y no se sube nada.",
   "copyPrompt": "Copiar el prompt",
   "link": "Copiar mi enlace",
   "linkNote": "Todo está dentro del enlace y no pasa por ningún servidor. Quien tenga el enlace puede verlo todo.",
   "long": "El enlace es largo y algunas apps de chat pueden cortarlo. Ábrelo tú antes de compartirlo.",
   "broken": "El enlace está incompleto; quizá se cortó. Pega el texto original.",
-  "prompt": "Lee email-achievements/SKILL.md en https://github.com/irrwood/SideQuestX-Skill y síguelo para sacar logros de mi correo.\nAntes de empezar, pregúntame qué buzones mirar y qué temas evitar. Solo lectura: no envíes, borres ni cambies nada.\nQuédate con todos los que sean ciertos y graciosos, sin límite de cantidad. Escribe todo en español.\nNo hagas una página web. Pon todos los logros en un solo bloque de código, exactamente con el formato de la sección \"Output\". Lo pegaré en https://irrwood.github.io/SideQuestX-Skill/",
-  "part": "El enlace incluye los primeros {n}. Esta página sigue mostrando los {all}."
+  "prompt": "Lee email-achievements/SKILL.md en https://github.com/irrwood/SideQuestX-Skill y síguelo para sacar logros de mi correo.\nAntes de empezar, pregúntame qué buzones mirar y qué temas evitar. Solo lectura: no envíes, borres ni cambies nada.\nQuédate con todos los que sean ciertos y graciosos, sin límite de cantidad. Escribe todo en español.\nNo hagas una página web. Sigue la sección \"给用户一个链接 / Link\" y dame los logros en un solo enlace que pueda tocar, con todo el texto en un bloque de código debajo.",
+  "part": "El enlace incluye los primeros {n}. Esta página sigue mostrando los {all}.",
+  "partial": "No se pudo leer parte del enlace y pueden faltar algunos. Para verlos todos, pide el texto a la IA y pégalo aquí."
  },
  "fr": {
   "pasteTitle": "Succès de la boîte mail",
-  "pasteSub": "Envoyez le prompt à une IA qui peut lire vos e-mails, puis collez sa réponse ici. Tout est traité sur cet appareil, rien n’est envoyé.",
+  "pasteSub": "Envoyez le prompt à une IA qui peut lire vos e-mails : elle vous donne un lien qui ouvre vos cartes. Si le lien ne marche pas, collez son texte ici. Tout est traité sur cet appareil, rien n’est envoyé.",
   "copyPrompt": "Copier le prompt",
   "link": "Copier mon lien",
   "linkNote": "Tout est dans le lien et ne passe par aucun serveur. Toute personne qui a le lien peut tout voir.",
   "long": "Le lien est long et certaines messageries peuvent le couper. Ouvrez-le vous-même avant de le partager.",
   "broken": "Ce lien est incomplet, il a peut-être été coupé. Collez plutôt le texte d’origine.",
-  "prompt": "Lis email-achievements/SKILL.md dans https://github.com/irrwood/SideQuestX-Skill et suis-le pour trouver des succès dans ma boîte mail.\nAvant de commencer, demande-moi quelles boîtes regarder et quels sujets éviter. Lecture seule : n’envoie, ne supprime et ne modifie rien.\nGarde tous ceux qui sont vrais et drôles, sans limite de nombre. Écris tout en français.\nNe fais pas de page web. Mets tous les succès dans un seul bloc de code, exactement au format de la section « Output ». Je le collerai sur https://irrwood.github.io/SideQuestX-Skill/",
-  "part": "Le lien contient les {n} premiers. Cette page affiche toujours les {all}."
+  "prompt": "Lis email-achievements/SKILL.md dans https://github.com/irrwood/SideQuestX-Skill et suis-le pour trouver des succès dans ma boîte mail.\nAvant de commencer, demande-moi quelles boîtes regarder et quels sujets éviter. Lecture seule : n’envoie, ne supprime et ne modifie rien.\nGarde tous ceux qui sont vrais et drôles, sans limite de nombre. Écris tout en français.\nNe fais pas de page web. Suis la section « 给用户一个链接 / Link » et donne-moi les succès dans un seul lien cliquable, avec tout le texte dans un bloc de code en dessous.",
+  "part": "Le lien contient les {n} premiers. Cette page affiche toujours les {all}.",
+  "partial": "Une partie du lien n’a pas pu être lue, il peut en manquer. Pour tout voir, demandez le texte à l’IA et collez-le ici."
  },
  "de": {
   "pasteTitle": "Postfach-Erfolge",
-  "pasteSub": "Schick den Prompt an eine KI, die deine E-Mails lesen kann, und füge ihre Antwort hier ein. Alles wird auf diesem Gerät verarbeitet und nie hochgeladen.",
+  "pasteSub": "Schick den Prompt an eine KI, die deine E-Mails lesen kann. Sie gibt dir einen Link, der deine Karten öffnet. Falls er nicht geht, füge ihren Text hier ein. Alles wird auf diesem Gerät verarbeitet und nie hochgeladen.",
   "copyPrompt": "Prompt kopieren",
   "link": "Meinen Link kopieren",
   "linkNote": "Alles steckt im Link und geht an keinen Server. Wer den Link hat, kann alles sehen.",
   "long": "Der Link ist lang, manche Chat-Apps schneiden ihn ab. Öffne ihn selbst, bevor du ihn teilst.",
   "broken": "Dieser Link ist unvollständig und wurde vielleicht abgeschnitten. Füge stattdessen den ursprünglichen Text ein.",
-  "prompt": "Lies email-achievements/SKILL.md in https://github.com/irrwood/SideQuestX-Skill und finde damit Erfolge in meinem Postfach.\nFrag mich vorher, welche Postfächer du ansehen und welche Themen du meiden sollst. Nur lesen: nichts senden, löschen oder ändern.\nBehalte alle, die wahr und lustig sind, ohne Obergrenze. Schreib alles auf Deutsch.\nBau keine Webseite. Schreib alle Erfolge in einen einzigen Codeblock, genau im Format des Abschnitts „Output“. Ich füge ihn auf https://irrwood.github.io/SideQuestX-Skill/ ein",
-  "part": "Der Link enthält die ersten {n}. Diese Seite zeigt weiterhin alle {all}."
+  "prompt": "Lies email-achievements/SKILL.md in https://github.com/irrwood/SideQuestX-Skill und finde damit Erfolge in meinem Postfach.\nFrag mich vorher, welche Postfächer du ansehen und welche Themen du meiden sollst. Nur lesen: nichts senden, löschen oder ändern.\nBehalte alle, die wahr und lustig sind, ohne Obergrenze. Schreib alles auf Deutsch.\nBau keine Webseite. Gib mir die Erfolge nach dem Abschnitt „给用户一个链接 / Link“ als einen Link zum Antippen, mit dem ganzen Text in einem Codeblock darunter.",
+  "part": "Der Link enthält die ersten {n}. Diese Seite zeigt weiterhin alle {all}.",
+  "partial": "Ein Teil des Links war nicht lesbar, es können welche fehlen. Um alle zu sehen, lass dir den Text von der KI geben und füge ihn hier ein."
  },
  "pt": {
   "pasteTitle": "Conquistas do e-mail",
-  "pasteSub": "Envie o prompt para uma IA que possa ler seu e-mail e cole a resposta aqui. Tudo é processado neste dispositivo e nada é enviado.",
+  "pasteSub": "Envie o prompt para uma IA que possa ler seu e-mail e ela dará um link que abre seus cartões. Se o link não funcionar, cole aqui o texto dela. Tudo é processado neste dispositivo e nada é enviado.",
   "copyPrompt": "Copiar o prompt",
   "link": "Copiar meu link",
   "linkNote": "Tudo está dentro do link e não passa por nenhum servidor. Quem tiver o link pode ver tudo.",
   "long": "O link é longo e alguns apps de conversa podem cortá-lo. Abra você mesmo antes de compartilhar.",
   "broken": "Este link está incompleto e pode ter sido cortado. Cole o texto original.",
-  "prompt": "Leia email-achievements/SKILL.md em https://github.com/irrwood/SideQuestX-Skill e siga as instruções para encontrar conquistas no meu e-mail.\nAntes de começar, pergunte quais caixas olhar e quais assuntos evitar. Somente leitura: não envie, apague nem altere nada.\nMantenha todas as que forem verdadeiras e engraçadas, sem limite de quantidade. Escreva tudo em português.\nNão faça uma página web. Coloque todas as conquistas em um único bloco de código, exatamente no formato da seção \"Output\". Vou colar em https://irrwood.github.io/SideQuestX-Skill/",
-  "part": "O link leva as primeiras {n}. Esta página continua mostrando todas as {all}."
+  "prompt": "Leia email-achievements/SKILL.md em https://github.com/irrwood/SideQuestX-Skill e siga as instruções para encontrar conquistas no meu e-mail.\nAntes de começar, pergunte quais caixas olhar e quais assuntos evitar. Somente leitura: não envie, apague nem altere nada.\nMantenha todas as que forem verdadeiras e engraçadas, sem limite de quantidade. Escreva tudo em português.\nNão faça uma página web. Siga a seção \"给用户一个链接 / Link\" e me dê as conquistas em um único link que eu possa tocar, com o texto completo em um bloco de código abaixo.",
+  "part": "O link leva as primeiras {n}. Esta página continua mostrando todas as {all}.",
+  "partial": "Parte do link não pôde ser lida e algumas podem faltar. Para ver todas, peça o texto à IA e cole aqui."
  },
  "it": {
   "pasteTitle": "Traguardi dalla posta",
-  "pasteSub": "Invia il prompt a un’IA che può leggere la tua posta e incolla qui la risposta. Tutto viene elaborato su questo dispositivo e non viene caricato nulla.",
+  "pasteSub": "Invia il prompt a un’IA che può leggere la tua posta e ti darà un link che apre le tue carte. Se il link non funziona, incolla qui il suo testo. Tutto viene elaborato su questo dispositivo e non viene caricato nulla.",
   "copyPrompt": "Copia il prompt",
   "link": "Copia il mio link",
   "linkNote": "Tutto è dentro il link e non passa da alcun server. Chi ha il link può vedere tutto.",
   "long": "Il link è lungo e alcune app di chat potrebbero tagliarlo. Aprilo tu prima di condividerlo.",
   "broken": "Il link è incompleto, forse è stato tagliato. Incolla il testo originale.",
-  "prompt": "Leggi email-achievements/SKILL.md in https://github.com/irrwood/SideQuestX-Skill e seguilo per trovare traguardi nella mia posta.\nPrima di iniziare, chiedimi quali caselle guardare e quali argomenti evitare. Sola lettura: non inviare, eliminare o modificare nulla.\nTieni tutti quelli veri e divertenti, senza limiti di numero. Scrivi tutto in italiano.\nNon creare una pagina web. Metti tutti i traguardi in un unico blocco di codice, esattamente nel formato della sezione \"Output\". Lo incollerò su https://irrwood.github.io/SideQuestX-Skill/",
-  "part": "Il link contiene i primi {n}. Questa pagina mostra ancora tutti i {all}."
+  "prompt": "Leggi email-achievements/SKILL.md in https://github.com/irrwood/SideQuestX-Skill e seguilo per trovare traguardi nella mia posta.\nPrima di iniziare, chiedimi quali caselle guardare e quali argomenti evitare. Sola lettura: non inviare, eliminare o modificare nulla.\nTieni tutti quelli veri e divertenti, senza limiti di numero. Scrivi tutto in italiano.\nNon creare una pagina web. Segui la sezione \"给用户一个链接 / Link\" e dammi i traguardi in un solo link da toccare, con tutto il testo in un blocco di codice sotto.",
+  "part": "Il link contiene i primi {n}. Questa pagina mostra ancora tutti i {all}.",
+  "partial": "Una parte del link non è leggibile e potrebbe mancarne qualcuno. Per vederli tutti, chiedi il testo all’IA e incollalo qui."
  },
  "ru": {
   "pasteTitle": "Достижения из почты",
-  "pasteSub": "Отправьте промпт ИИ, который может читать вашу почту, и вставьте сюда его ответ. Всё обрабатывается на этом устройстве и никуда не загружается.",
+  "pasteSub": "Отправьте промпт ИИ, который может читать вашу почту, и он даст ссылку, открывающую ваши карточки. Если ссылка не работает, вставьте его текст сюда. Всё обрабатывается на этом устройстве и никуда не загружается.",
   "copyPrompt": "Скопировать промпт",
   "link": "Скопировать ссылку",
   "linkNote": "Всё содержимое находится в самой ссылке и не попадает на сервер. Любой, у кого есть ссылка, увидит все достижения.",
   "long": "Ссылка длинная, некоторые мессенджеры могут её обрезать. Откройте её сами, прежде чем делиться.",
   "broken": "Ссылка неполная, возможно, её обрезали. Вставьте исходный текст.",
-  "prompt": "Прочитай email-achievements/SKILL.md в https://github.com/irrwood/SideQuestX-Skill и по этой инструкции найди достижения в моей почте.\nСначала спроси, какие ящики смотреть и каких тем избегать. Только чтение: ничего не отправляй, не удаляй и не меняй.\nОставь все правдивые и смешные, без ограничения по количеству. Пиши всё по-русски.\nНе делай веб-страницу. Помести все достижения в один блок кода строго в формате раздела «Output». Я вставлю его на https://irrwood.github.io/SideQuestX-Skill/",
-  "part": "В ссылку входят первые {n}. На этой странице по-прежнему видны все {all}."
+  "prompt": "Прочитай email-achievements/SKILL.md в https://github.com/irrwood/SideQuestX-Skill и по этой инструкции найди достижения в моей почте.\nСначала спроси, какие ящики смотреть и каких тем избегать. Только чтение: ничего не отправляй, не удаляй и не меняй.\nОставь все правдивые и смешные, без ограничения по количеству. Пиши всё по-русски.\nНе делай веб-страницу. По разделу «给用户一个链接 / Link» дай мне достижения одной ссылкой, которую можно нажать, а весь текст помести в блок кода под ней.",
+  "part": "В ссылку входят первые {n}. На этой странице по-прежнему видны все {all}.",
+  "partial": "Часть ссылки не прочиталась, некоторых может не хватать. Чтобы увидеть все, попросите у ИИ текст и вставьте его сюда."
  }
 }

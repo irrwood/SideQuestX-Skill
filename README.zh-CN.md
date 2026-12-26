@@ -14,10 +14,12 @@
 请读 https://github.com/irrwood/SideQuestX-Skill 里的 email-achievements/SKILL.md，照着做，从我的邮箱里挖成就。
 开始前先问我看哪几个邮箱、哪些话题不要碰。只读邮件，不要发送、删除或修改。
 真实又好笑的全部留下，不限数量。全部用中文写。
-不用做网页。严格按「输出」一节的格式，把全部成就放进一个代码块给我，我会粘贴到 https://irrwood.github.io/SideQuestX-Skill/
+不用做网页。照「给用户一个链接」一节，把成就写成一个能直接点开的链接给我，全部文字放在链接下面的一个代码块里。
 ```
 
-**2. 把它的回答粘贴到[生成器](https://irrwood.github.io/SideQuestX-Skill/)。** 马上就能看到全部卡片。在那里点「复制专属链接」，会得到一个点开就能看的链接，带最前面的 30 枚。
+**2. 点开它给你的链接。** 你的成就卡片马上就能看。
+
+链接打不开，或者成就比链接能带的多（20 到 30 枚），就把回答里的文字粘贴到[生成器](https://irrwood.github.io/SideQuestX-Skill/)，能看到全部。
 
 想要别的语言，直接打开生成器，它会按浏览器的语言给出提示词，自带 11 种。其他语言，把提示词里的「中文」换掉就行。
 
@@ -26,6 +28,7 @@
 - **不能打开网页**：附上 [SKILL.md](email-achievements/SKILL.md)、[ideas.md](email-achievements/references/ideas.md) 和 [rules.json](email-achievements/references/rules.json)，把第一行换成「按照附件里的 SKILL.md，从我的邮箱里挖成就。」
 - **看不到你的邮箱**：加一句「你看不到我的邮箱，所以请先给我 8 个搜索词，我自己去搜，再把数量和日期发给你。」
 - **Claude Code**：加一句「先把 email-achievements 文件夹安装到 ~/.claude/skills/。」以后说「挖一下我的邮箱成就」就行。
+- **它只贴了一串网址，点不开**：让它「写成 Markdown 链接」。
 - **想要离线文件**：把最后一行换成「用 skill 自带的模板 assets/cards.html 做成网页，不要自己设计，也不要改样式，把 HTML 文件给我。」
 
 ### 接着可以说

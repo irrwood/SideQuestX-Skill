@@ -60,13 +60,20 @@ begin = html.index('// 画布用得到的字体先备好\nPromise.all(')
 end = html.index('</script>', begin)
 fonts = re.search(r'Promise\.all\((\[.*?\])\.map', html[begin:end])[1]
 html = html[:begin] + 'const FONTS = %s\n' % fonts + html[end:]
-swap('</body>', '<script>\n%s</script>\n</body>' % read(HERE, 'site.js'))
+rows = [[c.strip(' `') for c in line.strip('|').split('|')] for line in read(ROOT, 'email-achievements', 'references', 'ideas.md').splitlines() if line.startswith('|') and 'sqx1q' in line]
+keys = {row[4]: row[5] for row in rows}
+if len(keys) != len(rows) or not set(keys) <= set(art):
+    raise SystemExit('ideas.md 里的图重复了，或者 cards.html 里没有')
+site = read(HERE, 'site.js').replace('const KEYS = {}', 'const KEYS = ' + json.dumps(keys, separators=(',', ':')))
+swap('</body>', '<script>\n%s</script>\n</body>' % site)
 swap('</head>', '''<style>
 #pasteArt { zoom: .72; }
 #paste p { margin-bottom: 14px; }
 #paste textarea { height: 150px; }
 #prompt, #tools button { white-space: nowrap; padding: 0 26px; }
 #prompt { flex: none; margin: 0 auto 16px; min-width: 200px; min-height: 48px; }
+#gap { max-width: 430px; margin: 0 auto; padding: 12px 28px 0; text-align: center; font-size: 13px; text-wrap: balance; }
+#gap[hidden] { display: none; }
 #tools { max-width: 430px; margin: 0 auto; padding: 12px 28px 28px; text-align: center; }
 #tools button { min-width: 220px; min-height: 52px; }
 #tools p { color: var(--soft); font-size: 13px; margin-top: 12px; text-wrap: balance; }

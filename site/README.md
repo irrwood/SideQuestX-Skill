@@ -8,4 +8,6 @@
 
 After changing any of them, run `python3 site/build.py` and commit the result, including `site/fonts/` and `site/art/`.
 
-A private link holds at most 30 achievements. That number is `TOP` in both `site.js` and `email-achievements/scripts/make_cards.py`.
+A link an AI writes by hand starts with `#t=`; its format is in `email-achievements/SKILL.md`. The picture-to-code table for it comes from `references/ideas.md`, so rebuild after adding an idea.
+
+A `#z=` link holds at most 30 achievements. That number is `TOP` in both `site.js` and `email-achievements/scripts/make_cards.py`.
