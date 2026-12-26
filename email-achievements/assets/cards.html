@@ -88,6 +88,16 @@ a.cap { display: grid; place-items: center; text-align: center; text-decoration:
 .app p { color: var(--soft); font-size: 15px; text-wrap: balance; }
 .app a { display: inline-grid; place-items: center; min-height: 48px; padding: 6px 24px; border-radius: 24px; background: var(--ink); color: var(--paper); font-weight: 600; font-size: 16px; text-decoration: none; margin-top: 18px; }
 #copy { display: block; margin: 0 auto; padding: 0 16px; min-height: 44px; font-size: 14px; font-weight: 500; }
+html.js #static, html:not(.js) #icon { display: none; }
+#static { max-width: 760px; margin: 0 auto; padding: 36px 24px 24px; text-align: center; }
+#static h1 { font-size: 26px; }
+#static > p { color: var(--soft); margin: 4px 0 20px; }
+#static ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+#static li { background: var(--card); border-radius: 28px; padding: 20px 20px 24px; box-shadow: 0 2px 16px rgba(0,0,0,.07); }
+#static img, #static i { display: grid; place-items: center; width: 150px; height: 150px; margin: 0 auto 6px; font: 90px/1 var(--round); }
+#static h2 { font-size: 21px; margin: 10px 0 4px; overflow-wrap: anywhere; }
+#static li p { font-size: 15px; overflow-wrap: anywhere; }
+#static li p + p { color: var(--soft); font: 500 15px/1.6 var(--serif); margin-top: 6px; }
 #again { display: block; margin: 0 auto; padding: 0 16px; min-height: 44px; color: var(--soft); font-size: 14px; }
 footer { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 
@@ -111,6 +121,9 @@ dialog button { min-height: 44px; padding: 0 20px; margin-top: 8px; font-weight:
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
+<!-- 不能运行脚本的预览里看到的就是这一份；能运行时脚本把它换成会动的版本。make_cards.py 把成就写进来 -->
+<section id="static"><p>Open this page in a browser with JavaScript on.<br>请用浏览器打开，并允许运行脚本。</p></section>
 <div id="backdrop" aria-hidden="true"></div>
 <section class="first" id="paste" hidden>
   <div class="art" id="pasteArt" aria-hidden="true"></div>
@@ -184,6 +197,8 @@ const WORDMARK = ["M58.2148 0C58.9454 0.000168108 59.5144 0.634404 59.4521 1.362
 <script>
 'use strict'
 const $ = id => document.getElementById(id)
+// 用到的配图只存一份，放在静态预览的 <img> 里
+for (const img of document.querySelectorAll('#static img')) ART[img.dataset.art].data = img.src.split(',')[1]
 const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
 const RANKS = ['common', 'rare', 'encounter', 'epic', 'legendary', 'mythic']
 const TEXT = { ...JSON.parse($('words').textContent), ...JSON.parse($('extra').textContent) }
@@ -676,8 +691,8 @@ function show(text) {
   const { found, notes, fresh, coded, lang: code } = parse(text)
   if (!found.length) return false
   speak(code)
-  // 最难得的、有图的放最前面
-  eggs = found.sort((a, b) => RANKS.indexOf(b.rarity) - RANKS.indexOf(a.rarity) || !a.art - !b.art); filter = null
+  // 照文字里的顺序：最好笑的写在最前面
+  eggs = found; filter = null
   $('total').textContent = T.count.replace('{n}', eggs.length)
   $('notes').textContent = notes.join('\n'); $('notes').hidden = !notes.length
   $('paste').hidden = true; $('result').hidden = false; $('again').hidden = false

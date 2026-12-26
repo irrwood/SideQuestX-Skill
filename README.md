@@ -20,7 +20,20 @@ Before you start, ask me which mailboxes to look at and which topics to avoid. R
 Check all 70 ideas in the skill first, keep every one that is true and funny, with no limit on how many, and give me the finished web page at the end. Write everything in English, including the web page.
 ```
 
-### ChatGPT, Gemini, Muse and others
+### Muse, Dot and other AIs that can open web pages
+
+Nothing to install. Connect your email and send:
+
+```text
+Read SKILL.md, references/ideas.md and references/rules.json from https://github.com/irrwood/SideQuestX-Skill/tree/main/email-achievements, then references/platforms.md for notes on where you run, and follow them to mine my inbox for achievements.
+Read only: never send, delete or change anything. Look for coincidences first, big counts last. Mark anything you can't prove from an email as "not enough evidence" and leave it out.
+Keep every one that is true and funny, with no limit on how many. Save an archive so we can revise it or check only new mail later. Write everything in English, and give me the web page in a form only I can open.
+```
+
+If your Muse has a `~/workspace/custom-skills/` folder, ask it to put the `email-achievements` folder there. After that, "mine my inbox for achievements" is enough.
+
+### Any other AI
+
 
 1. Connect your email.
 2. Attach [SKILL.md](email-achievements/SKILL.md) and [ideas.md](email-achievements/references/ideas.md). They are written in Chinese; the AI answers in your language.
@@ -48,12 +61,14 @@ Write everything in English.
 - Another batch, more embarrassing this time.
 - Travel only: trains, flights and hotels. Build a table of trips first.
 - Only 2025. Make it a year in review.
-- Drop number 3 and rebuild the page.
+- Drop number 3, merge the two about games, and rebuild the page.
+- Check only the mail that came in since last time. Anything new?
+- Make a light page, under 1 MB.
 - Switch everything to Spanish, the page too.
 
 ## The page
 
-One achievement at a time, with the whole collection below. Each one can be saved as an image. It works offline and uploads nothing.
+One achievement at a time, with the whole collection below. Each one can be saved as an image. It works offline and uploads nothing. Where scripts can't run, such as some chat previews, it shows a plain list with every achievement and picture.
 
 ## Languages
 
