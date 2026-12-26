@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<!-- 这一页不连网：写不出去任何请求，内容只在这台设备上 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<!-- 只能连一个地方：公开仓库里的高清配图。成就的文字发不出去，连不上就用内嵌的图 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob: https://raw.githubusercontent.com/irrwood/SideQuestX-Skill/7459c45de87c6e408db5a7eea9950bd2cf69345d/art/; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Side Quest X</title>
 <style>
 /* 排版照着 Side Quest X：首页那一页、图鉴、导出的分享图 */
@@ -329,8 +329,43 @@ function dress(list) {
   }
 }
 
+// ---- 高清配图：先显示内嵌的，联网时换成大图。只取通用的图，不带 cookie 和来源；断网、被拦、太慢都不影响
+const HD = 'https://raw.githubusercontent.com/irrwood/SideQuestX-Skill/7459c45de87c6e408db5a7eea9950bd2cf69345d/art/'
+async function fetchBig(egg) {
+  if (!HD || !egg.art) return null
+  try {
+    const img = new Image(); img.crossOrigin = 'anonymous'; img.referrerPolicy = 'no-referrer'; img.src = HD + egg.art + '.webp'
+    await img.decode()
+    const full = canvas(img.naturalWidth, img.naturalHeight); full.getContext('2d').drawImage(img, 0, 0)
+    return trim(full)
+  } catch { return null }
+}
+// 大图很占内存，只留最近几张
+const big = new Map()
+function sharpen(egg) {
+  const got = big.get(egg) ?? fetchBig(egg)
+  big.delete(egg); big.set(egg, got)
+  if (big.size > 4) big.delete(big.keys().next().value)
+  return got
+}
+// 大图到了，把页面上这一枚换掉。大小不变，不闪
+async function swap(egg, box, w, h, from = sharpen) {
+  const art = await from(egg)
+  if (art && box.isConnected) box.replaceChildren(...picture(egg, w, h, art).children)
+}
+// 图鉴里的小格子：内嵌的是缩小版时才换，滑到了再取
+const near = new IntersectionObserver(all => all.forEach(one => { if (one.isIntersecting) { near.unobserve(one.target); one.target.sharpen() } }), { rootMargin: '200px' })
+
 // ---- 一枚的插画：裁掉四周透明的部分，再取出它的颜色（和 app 的 ArtPalette 一样算）
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return c }
+function trim(full) {
+  const w = full.width, h = full.height, px = full.getContext('2d').getImageData(0, 0, w, h).data
+  let x0 = w, y0 = h, x1 = -1, y1 = -1
+  for (let y = 0, i = 3; y < h; y++) for (let x = 0; x < w; x++, i += 4) if (px[i] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y }
+  if (x1 < 0) { x0 = y0 = 0; x1 = w - 1; y1 = h - 1 }
+  const art = canvas(x1 - x0 + 1, y1 - y0 + 1); art.getContext('2d').drawImage(full, -x0, -y0)
+  return art
+}
 async function paint(egg) {
   if (egg.look) return egg.look
   let full
@@ -345,11 +380,7 @@ async function paint(egg) {
     const g = full.getContext('2d'); g.font = '300px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'
     g.fillText(egg.emoji || '🏅', 200, 215)
   }
-  const w = full.width, h = full.height, px = full.getContext('2d').getImageData(0, 0, w, h).data
-  let x0 = w, y0 = h, x1 = -1, y1 = -1
-  for (let y = 0, i = 3; y < h; y++) for (let x = 0; x < w; x++, i += 4) if (px[i] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y }
-  if (x1 < 0) { x0 = y0 = 0; x1 = w - 1; y1 = h - 1 }
-  const art = canvas(x1 - x0 + 1, y1 - y0 + 1); art.getContext('2d').drawImage(full, -x0, -y0)
+  const art = trim(full)
   const dot = canvas(24, 24), d = dot.getContext('2d'); d.imageSmoothingQuality = 'high'; d.drawImage(full, 0, 0, 24, 24)
   const p = d.getImageData(0, 0, 24, 24).data
   let sx = 0, sy = 0, weight = 0, sum = 0
@@ -371,8 +402,8 @@ async function paint(egg) {
   }
   return egg.look = { full, art, button: color(.67, .71), paper: color(.12, .95), grid: color(.22, 1), ink: color(.62, .6) }
 }
-function picture(egg, w, h) {
-  const box = make('div', 'art'), art = egg.look.art, k = Math.min(w / art.width, h / art.height), d = Math.min(3, devicePixelRatio || 1)
+function picture(egg, w, h, art = egg.look.art) {
+  const box = make('div', 'art'), k = Math.min(w / art.width, h / art.height), d = Math.min(3, devicePixelRatio || 1)
   const c = canvas(art.width * k * d, art.height * k * d), g = c.getContext('2d')
   g.imageSmoothingQuality = 'high'; g.drawImage(art, 0, 0, c.width, c.height)
   c.style.width = art.width * k + 'px'; c.style.aspectRatio = `${c.width}/${c.height}`
@@ -579,7 +610,9 @@ async function turn(to, focus) {
   row.style.height = tall + 'px'; row.append(c); row.setAttribute('role', 'img'); row.setAttribute('aria-label', egg.fact)
   if (egg.app) appTitle(page)
   const tall0 = Math.min(236, innerHeight * (innerHeight <= 740 ? .23 : .3))
-  $('egg').replaceChildren(picture(egg, 270, egg.app ? tall0 * .8 : tall0), ...egg.app ? [] : [make('span', 'tag ' + egg.rarity, rank(egg))], page, make('p', 'story', egg.punch), row)
+  const art = picture(egg, 270, egg.app ? tall0 * .8 : tall0)
+  $('egg').replaceChildren(art, ...egg.app ? [] : [make('span', 'tag ' + egg.rarity, rank(egg))], page, make('p', 'story', egg.punch), row)
+  swap(egg, art, 270, tall0).then(() => { if (mine === turnNo && !all[at + 1]?.app && all[at + 1]) sharpen(all[at + 1]) })
   $('place').textContent = egg.app ? '' : `${at + 1} / ${eggs.length}`; $('place').hidden = !!egg.app
   // 「下一个」换成去 App Store；刚换上的半秒不接点击，免得连点时误开
   const held = document.activeElement === $('next')
@@ -609,7 +642,9 @@ async function atlas() {
     if (filter && egg.rarity !== filter) return ''
     const cell = make('button'), name = make('b', '', egg.name)
     name.append(make('i', '', rank(egg)))
-    cell.append(picture(egg, 88, 84), name); cell.onclick = () => turn(i, true)
+    const art = picture(egg, 88, 84)
+    if (egg.art && egg.look.full.width < 300) { art.sharpen = () => swap(egg, art, 88, 84, fetchBig); near.observe(art) }
+    cell.append(art, name); cell.onclick = () => turn(i, true)
     return cell
   }).filter(Boolean))
 }
@@ -618,9 +653,10 @@ async function atlas() {
 async function card(egg) {
   const W = 390, k = 3, measure = canvas(1, 1).getContext('2d')
   await paint(egg); egg.plan ??= layout(egg)
+  const art = await Promise.race([sharpen(egg), new Promise(ok => setTimeout(ok, 1500))]) ?? egg.look.art
   measure.font = `700 23px ${SERIF()}`; const title = wrap(measure, egg.name, 315)
   measure.font = `500 15px ${SERIF()}`; const story = egg.punch ? wrap(measure, egg.punch, 315) : []
-  const art = egg.look.art, s = Math.min(240 / art.width, 176 / art.height), row = egg.fact ? 226 + egg.plan.more : 24
+  const s = Math.min(240 / art.width, 176 / art.height), row = egg.fact ? 226 + egg.plan.more : 24
   const top = 40 + 176 + 18 + 32 + 14, words = title.length * 32 + 7 + story.length * 24, H = top + words + 20 + row + 16 + 64
   const c = canvas(W * k, H * k), g = c.getContext('2d'); g.scale(k, k)
   g.beginPath(); g.roundRect(0, 0, W, H, 44); g.clip()

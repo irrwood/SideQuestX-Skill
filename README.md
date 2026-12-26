@@ -68,7 +68,7 @@ Write everything in English.
 
 ## The page
 
-One achievement at a time, with the whole collection below. Each one can be saved as an image. It works offline and uploads nothing. Where scripts can't run, such as some chat previews, it shows a plain list with every achievement and picture.
+One achievement at a time, with the whole collection below. Each one can be saved as an image. Your achievements stay in the file and are never uploaded. When online, the page loads sharper pictures from this repo, so GitHub can see your IP address and which of the generic pictures were requested, but nothing from your email. Offline it uses the built-in ones. For a page that never connects, ask for `--offline`. Where scripts can't run, such as some chat previews, it shows a plain list with every achievement and picture.
 
 ## Languages
 

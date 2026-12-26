@@ -8,6 +8,7 @@
 
 成就.txt 就是 SKILL.md「输出」里那种文字。还没有代码的成就会领到一个，写回这个文件的标题末尾，再跑一次也不会变。
 --lite 只带用到的配图和字；配图太多时换成小一号的。装了 fonttools 和 brotli 才能保留中文的宋体和手写体，没装就用设备自带的字体。
+--offline 让网页完全不连网：平时它会从公开仓库取高清配图，取不到就用内嵌的。
 --lang 是用户的语言；网页没有这种语言时，用 --ui 给一份翻译好的界面文字。
 """
 import argparse, base64, html as markup, io, json, os, re, sys
@@ -20,6 +21,7 @@ parser.add_argument('output', nargs='?')
 parser.add_argument('--lang')
 parser.add_argument('--ui')
 parser.add_argument('--lite', action='store_true')
+parser.add_argument('--offline', action='store_true')
 parser.add_argument('--words', action='store_true')
 args = parser.parse_args()
 
@@ -269,6 +271,9 @@ def finish(html):
     return page
 
 
+if args.offline:
+    html = re.sub(r"const HD = '[^']*'", "const HD = ''", html)
+    html = re.sub(r'(img-src data: blob:) https://[^;]*;', r'\1;', html)
 html = finish(html)
 if args.lang:
     text = '[lang:%s]\n%s' % (args.lang if ui else known(args.lang), text)
