@@ -8,53 +8,25 @@
 
 ## 快速使用
 
-复制提示词，发给你的 AI。想要别的语言，把提示词里的「中文」换成那种语言就行。
-
-### Claude Code
-
-一段话安装并运行：
+**1. 把这段发给能看你邮箱、能打开网页的 AI：**
 
 ```text
-请把 https://github.com/irrwood/SideQuestX-Skill 里的 email-achievements 文件夹安装到 ~/.claude/skills/，然后用这个 skill 从我的邮箱里挖成就。
-开始之前先问我：看哪几个邮箱、哪些话题不要碰。只读邮件，不要发送、删除或修改任何内容。
-先把 skill 里的 70 条点子全部对一遍，真实又好笑的全部留下，不限数量，最后做成网页给我。成就和网页全部用中文。
+请读 https://github.com/irrwood/SideQuestX-Skill 里的 email-achievements/SKILL.md，照着做，从我的邮箱里挖成就。
+开始前先问我看哪几个邮箱、哪些话题不要碰。只读邮件，不要发送、删除或修改。
+真实又好笑的全部留下，不限数量。全部用中文写。
+不用做网页。严格按「输出」一节的格式，把全部成就放进一个代码块给我，我会粘贴到 https://irrwood.github.io/SideQuestX-Skill/
 ```
 
-### Muse、Dot 等能打开网页的 AI
+**2. 把它的回答粘贴到[生成器](https://irrwood.github.io/SideQuestX-Skill/)。** 马上就能看到全部卡片。在那里点「复制专属链接」，会得到一个点开就能看的链接，带最前面的 30 枚。
 
-不用安装。连接邮箱后发送：
+想要别的语言，直接打开生成器，它会按浏览器的语言给出提示词，自带 11 种。其他语言，把提示词里的「中文」换掉就行。
 
-```text
-请读 https://github.com/irrwood/SideQuestX-Skill/tree/main/email-achievements 里的 SKILL.md、references/ideas.md 和 references/rules.json，再看 references/platforms.md 里关于你的那一段，然后照着从我的邮箱里挖成就。
-只读邮件，不要发送、删除或修改任何内容。先找巧合，单纯数量多的放最后；邮件里证明不了的标成「证据不足」，不要写进去。
-真实又好笑的全部留下，不限数量。存一份存档，方便以后改稿和只查新邮件。成就和网页全部用中文，网页要只有我自己能打开。
-```
+### 你的 AI 不太一样时
 
-如果你的 Muse 里有 `~/workspace/custom-skills/` 这个文件夹，可以让它把 `email-achievements` 放进去，以后说一句「挖一下我的邮箱成就」就行。
-
-### 其他 AI
-
-
-1. 连接你的邮箱。
-2. 附上 [SKILL.md](email-achievements/SKILL.md) 和 [ideas.md](email-achievements/references/ideas.md)。
-3. 发送这段：
-
-```text
-按照附件里的 SKILL.md，从我的邮箱里挖成就，真实又好笑的能挖多少就挖多少，不限数量，先把 ideas.md 里的 70 条全部对一遍。
-只读邮件，不要发送、删除或修改。每个数字都要真的数过，查不准的就放弃。
-全部用中文写，严格按「输出」一节的格式，我要把整段回答粘贴到 cards.html 里。
-```
-
-4. 下载 [cards.html](email-achievements/assets/cards.html)，用浏览器打开，把整段回答粘进去。
-
-### 没有连接邮箱
-
-附上同样两个文件，发送：
-
-```text
-按照附件里的 SKILL.md 帮我挖邮箱成就。你看不到我的邮箱，所以请先给我 8 个搜索词，我自己去搜，再把数量和日期发给你。
-全部用中文写。
-```
+- **不能打开网页**：附上 [SKILL.md](email-achievements/SKILL.md)、[ideas.md](email-achievements/references/ideas.md) 和 [rules.json](email-achievements/references/rules.json)，把第一行换成「按照附件里的 SKILL.md，从我的邮箱里挖成就。」
+- **看不到你的邮箱**：加一句「你看不到我的邮箱，所以请先给我 8 个搜索词，我自己去搜，再把数量和日期发给你。」
+- **Claude Code**：加一句「先把 email-achievements 文件夹安装到 ~/.claude/skills/。」以后说「挖一下我的邮箱成就」就行。
+- **想要离线文件**：把最后一行换成「用 skill 自带的模板 assets/cards.html 做成网页，不要自己设计，也不要改样式，把 HTML 文件给我。」
 
 ### 接着可以说
 
@@ -68,7 +40,7 @@
 
 ## 网页
 
-一次看一枚，往下滑是全部图鉴，每一枚都能存成图片。成就只在这个文件里，不会上传。联网时，网页会从这个仓库取更清晰的配图，GitHub 能看到你的 IP 和取了哪几张通用配图，看不到任何邮件内容；没有网就用内嵌的图。想要完全不联网的网页，让 AI 加上 `--offline`。有些聊天软件的预览不能运行脚本，那里会显示一份静态的，全部成就和配图都在。
+一次看一枚，往下滑是全部图鉴，每一枚都能存成图片。成就只留在你的设备上，不会上传。专属链接把内容放在 `#` 后面，浏览器不会把这部分发给服务器，但拿到链接的人都能看到。网页的字体和配图从 GitHub 取，GitHub 能看到你的 IP 和取了哪几张通用配图，看不到任何邮件内容；AI 做的 HTML 文件断网也能用；想要完全不联网的，让它加上 `--offline`。有些聊天软件的预览不能运行脚本，那里会显示一份静态的，全部成就和配图都在。
 
 ## 语言
 
