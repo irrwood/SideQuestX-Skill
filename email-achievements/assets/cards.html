@@ -215,7 +215,7 @@ function known(code) {
 const STOP = { en: 'the you your of and in to', es: 'el los las que tu con de una', fr: 'le les des vous votre une est dans', de: 'der die das und du dein nicht im', pt: 'o os você sua que não uma com', it: 'il gli che di una non nel sono' }
 function guess(found, text) {
   const extra = Object.keys(JSON.parse($('extra').textContent))
-  if (extra.length) return extra[0]
+  if (extra.length === 1) return extra[0]
   if (/[\u3040-\u30ff]/.test(text)) return 'ja'
   if (/[\uac00-\ud7af]/.test(text)) return 'ko'
   if (/[\u4e00-\u9fff]/.test(found.map(e => e.name + e.fact).join(''))) return /[個這來時們會點與後發開還過電郵寫讀買]/.test(text) ? 'zh-Hant' : 'zh-Hans'
@@ -370,7 +370,8 @@ async function paint(egg) {
   if (egg.look) return egg.look
   let full
   if (egg.art || egg.src) {
-    const img = new Image(); img.src = egg.src ?? 'data:image/webp;base64,' + ART[egg.art].data; await img.decode()
+    const img = new Image(); img.src = egg.src ?? ART[egg.art].url ?? 'data:image/webp;base64,' + ART[egg.art].data
+    try { await img.decode() } catch { egg.art = null; egg.src = null; return paint(egg) }
     full = canvas(img.naturalWidth, img.naturalHeight)
     const g = full.getContext('2d')
     if (egg.src) { g.beginPath(); g.roundRect(0, 0, full.width, full.height, full.width * .225); g.clip() }

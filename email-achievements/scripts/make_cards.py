@@ -3,6 +3,7 @@
 
     python3 make_cards.py 成就.txt 我的邮箱成就.html --lang zh-Hans
     python3 make_cards.py 成就.txt 输出.html --lang zh-Hans --lite    1MB 以内的轻量网页，能直接放进聊天
+    python3 make_cards.py 成就.txt --link --lang zh-Hans            不做文件，打印一个点开就能看的专属链接
     python3 make_cards.py --words                          列出已有的语言，并打印英文界面文字，用来翻译
     python3 make_cards.py achievements.txt out.html --lang sv --ui sv.json
 
@@ -11,7 +12,7 @@
 --offline 让网页完全不连网：平时它会从公开仓库取高清配图，取不到就用内嵌的。
 --lang 是用户的语言；网页没有这种语言时，用 --ui 给一份翻译好的界面文字。
 """
-import argparse, base64, html as markup, io, json, os, re, sys
+import argparse, base64, html as markup, io, json, os, re, sys, zlib
 
 from new_code import mint, valid
 
@@ -22,6 +23,7 @@ parser.add_argument('--lang')
 parser.add_argument('--ui')
 parser.add_argument('--lite', action='store_true')
 parser.add_argument('--offline', action='store_true')
+parser.add_argument('--link', action='store_true')
 parser.add_argument('--words', action='store_true')
 args = parser.parse_args()
 
@@ -41,7 +43,9 @@ if args.words:
     print('已有的语言：' + ' '.join(words))
     print(json.dumps(needed, ensure_ascii=False, indent=2))
     sys.exit()
-if not args.source or not args.output:
+if args.link and (args.ui or not args.lang):
+    parser.error('--link 要写 --lang，而且只能用网页自带的语言；别的语言请做成文件')
+if not args.source or not (args.output or args.link):
     parser.error('要给成就文字和输出的网页两个文件名')
 
 
@@ -111,6 +115,8 @@ if new:
 
 # ---- 轻量网页
 LIMIT = 1_000_000
+TOP = 30    # 链接里最多带几枚，和 site/site.js 一样
+SITE = 'https://irrwood.github.io/SideQuestX-Skill/'
 
 
 def clean(line):
@@ -271,6 +277,24 @@ def finish(html):
     return page
 
 
+if args.link:
+    # 和 site/site.js 的 lean()、pack() 一样：只放成就本身，清单里的代码网页自己查得到，不带
+    art = json.JSONDecoder().raw_decode(html[html.index('const ART = ') + len('const ART = '):])[0]
+    eggs, used = dress(art)
+    parts = ['[lang:%s]' % known(args.lang)]
+    for n, (i, name, emoji, fact, punch, _) in enumerate(eggs[:TOP]):
+        rank = re.search(r'[【\[(（]\s*(%s)\s*[】\])）]' % '|'.join(map(re.escape, ranks)), lines[i], re.I)[1]
+        title = ('%s %s【%s】' % (emoji, name, rank)).strip()
+        title += '[图:%s]' % used[i] if i in used else ''
+        title += '' if known_codes.get(plain(name)) == codes[i] else '[码:%s]' % codes[i]
+        parts.append(('' if n == 0 else '\n') + '\n'.join(filter(None, [title, fact, punch])))
+    packer = zlib.compressobj(9, zlib.DEFLATED, -15)
+    link = SITE + '#z=' + base64.urlsafe_b64encode(packer.compress('\n'.join(parts).encode()) + packer.flush()).decode().rstrip('=')
+    print('链接带了 %d 枚，%d 个字符' % (min(len(eggs), TOP), len(link)))
+    if len(eggs) > TOP:
+        print('一共 %d 枚，链接只放最前面的 %d 枚。告诉用户，并把全部文字也给他，粘贴到 %s 能看到全部' % (len(eggs), TOP, SITE))
+    print(link)
+    sys.exit()
 if args.offline:
     html = re.sub(r"const HD = '[^']*'", "const HD = ''", html)
     html = re.sub(r'(img-src data: blob:) https://[^;]*;', r'\1;', html)
