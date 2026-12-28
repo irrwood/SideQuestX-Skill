@@ -19,7 +19,7 @@
 
 **2. 点开它给你的链接。** 你的成就卡片马上就能看。
 
-链接打不开，或者成就比链接能带的多（20 到 30 枚），就把回答里的文字粘贴到[生成器](https://irrwood.github.io/SideQuestX-Skill/)，能看到全部。
+链接打不开，或者成就比链接能带的多（10 到 30 枚），就把回答里的文字粘贴到[生成器](https://irrwood.github.io/SideQuestX-Skill/)，能看到全部。
 
 想要别的语言，直接打开生成器，它会按浏览器的语言给出提示词，自带 11 种。其他语言，把提示词里的「中文」换掉就行。
 
@@ -28,7 +28,7 @@
 - **不能打开网页**：附上 [SKILL.md](email-achievements/SKILL.md)、[ideas.md](email-achievements/references/ideas.md) 和 [rules.json](email-achievements/references/rules.json)，把第一行换成「按照附件里的 SKILL.md，从我的邮箱里挖成就。」
 - **看不到你的邮箱**：加一句「你看不到我的邮箱，所以请先给我 8 个搜索词，我自己去搜，再把数量和日期发给你。」
 - **Claude Code**：加一句「先把 email-achievements 文件夹安装到 ~/.claude/skills/。」以后说「挖一下我的邮箱成就」就行。
-- **它只贴了一串网址，点不开**：让它「写成 Markdown 链接」。
+- **链接断成两截，点不开**：对它说「链接里不能有中文，照 SKILL.md 重做一次」。也可以把断掉的链接整段复制，粘贴到生成器。
 - **想要离线文件**：把最后一行换成「用 skill 自带的模板 assets/cards.html 做成网页，不要自己设计，也不要改样式，把 HTML 文件给我。」
 
 ### 接着可以说

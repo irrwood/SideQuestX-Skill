@@ -289,7 +289,13 @@ if args.link:
         title += '' if known_codes.get(plain(name)) == codes[i] else '[码:%s]' % codes[i]
         parts.append(('' if n == 0 else '\n') + '\n'.join(filter(None, [title, fact, punch])))
     packer = zlib.compressobj(9, zlib.DEFLATED, -15)
-    link = SITE + '#z=' + base64.urlsafe_b64encode(packer.compress('\n'.join(parts).encode()) + packer.flush()).decode().rstrip('=')
+    data = packer.compress('\n'.join(parts).encode()) + packer.flush()
+    # 只用字母数字：有些聊天软件会把 ~、_、- 当成排版，或者在标点处断开
+    abc, width = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', (0, 2, 3, 5, 6, 7, 9, 10, 11)
+    link = SITE + '#c='
+    for i in range(0, len(data), 8):
+        n = int.from_bytes(data[i:i + 8], 'big')
+        link += ''.join(abc[n // 62 ** k % 62] for k in reversed(range(width[len(data[i:i + 8])])))
     print('链接带了 %d 枚，%d 个字符' % (min(len(eggs), TOP), len(link)))
     if len(eggs) > TOP:
         print('一共 %d 枚，链接只放最前面的 %d 枚。告诉用户，并把全部文字也给他，粘贴到 %s 能看到全部' % (len(eggs), TOP, SITE))

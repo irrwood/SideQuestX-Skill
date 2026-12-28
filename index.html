@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <!-- 由 site/build.py 从 cards.html 生成，不要直接改。只能从本站取字体和配图，成就的文字发不出去 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-B9mMB7J0ysvppvIYHBK8b5AQ6Jz2t3KKkZvbkWhFBTE=' 'sha256-82NUCLHwgLXmBVwtsKCKjZ8vKxiS+C+XRWr5vBp4XGE=' 'sha256-SXQ9db267rzVvXb26GdnKMvYXeo1h9Nye8+La9XqgYM=' 'sha256-kjupT3MJUAJ7z51pZFsqRJWneeAesvSAEejMCY1jOk8='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-B9mMB7J0ysvppvIYHBK8b5AQ6Jz2t3KKkZvbkWhFBTE=' 'sha256-82NUCLHwgLXmBVwtsKCKjZ8vKxiS+C+XRWr5vBp4XGE=' 'sha256-SXQ9db267rzVvXb26GdnKMvYXeo1h9Nye8+La9XqgYM=' 'sha256-wGZN6Vq9UsQGGSN9yJADgIOWYDTPjPss8iX43KPiDzU='; base-uri 'none'; form-action 'none'">
 <title>Side Quest X</title>
 <meta name="description" content="Turn your inbox into funny, true life achievements. Paste your AI's answer and see the cards.">
 <meta property="og:title" content="Inbox Achievements · Side Quest X">
@@ -796,32 +796,55 @@ const FONTS = ['700 23px "SQ Serif"', '500 15px "SQ Serif"', '700 23px "SQ Quote
 <script>
 // 在线生成器：接在 cards.html 的脚本后面，用它的函数。粘贴就看；也能把全部成就装进一个链接
 // 链接有两种，内容都在 # 后面，浏览器不会发给服务器：
-//   #z=  网页和脚本做的：deflate 压缩再 base64url 的文字
-//   #t=  AI 直接手写的明文：#t=语言&a=图~名字~品阶~发现~那句话&a=…&end，空格写成 _
+//   #c=  网页和脚本做的：deflate 压缩，再每 8 字节写成 11 个字母数字。没有标点，聊天软件不会拆开它
+//   #t=  AI 直接手写的：#t=语言&a=图&n=名字&r=品阶&f=发现&p=那句话&a=…&end，中文写成 %XX，空格写成 _
+// 以前发出去的也要一直能打开：#z=（base64url）和用 ~ 隔开的 #t=
 const HOME = 'https://irrwood.github.io/SideQuestX-Skill/'
 const MAX = { link: 200000, text: 400000, eggs: 400, line: 300 }
 const LONG = 4000
 const TOP = 30 // 链接里最多带几枚，免得太长被截断。make_cards.py 的 --link 用同一个数
 
 const bytes = async (data, stream) => new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(stream)).arrayBuffer())
+const ABC = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+const WIDTH = [0, 2, 3, 5, 6, 7, 9, 10, 11] // 几个字节写成几个字符
 async function pack(text) {
   const raw = await bytes(new TextEncoder().encode(text), new CompressionStream('deflate-raw'))
   let s = ''
-  for (const b of raw) s += String.fromCharCode(b)
-  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+  for (let i = 0; i < raw.length; i += 8) {
+    const part = raw.subarray(i, i + 8)
+    let n = part.reduce((n, b) => n << 8n | BigInt(b), 0n), chars = ''
+    for (let k = WIDTH[part.length]; k; k--) { chars = ABC[n % 62n] + chars; n /= 62n }
+    s += chars
+  }
+  return s
 }
-async function unpack(code) {
-  if (code.length > MAX.link || !/^[\w-]+$/.test(code)) throw new Error('link')
-  const raw = Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
+function unbase62(code) {
+  const out = []
+  for (let i = 0; i < code.length; i += 11) {
+    const part = code.slice(i, i + 11), size = WIDTH.indexOf(part.length)
+    let n = 0n
+    for (const c of part) n = n * 62n + BigInt(ABC.indexOf(c))
+    if (size < 1 || n >> BigInt(size * 8)) break
+    for (let k = size - 1; k >= 0; k--) out.push(Number(n >> BigInt(k * 8) & 255n))
+  }
+  return Uint8Array.from(out)
+}
+async function unpack(kind, code) {
+  if (!code || code.length > MAX.link) throw new Error('link')
+  const raw = kind === 'c' ? unbase62(code) : Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
   // 边解边数，免得一小段展开成几百兆
   const reader = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), parts = []
+  let partial = false
   for (let size = 0; ;) {
-    const { done, value } = await reader.read()
+    // 链接被截断时，前面解得开的照样用
+    const { done, value } = await reader.read().catch(() => { partial = true; return { done: true } })
     if (done) break
     if ((size += value.length) > MAX.text) { reader.cancel(); throw new Error('size') }
     parts.push(value)
   }
-  return new TextDecoder('utf-8', { fatal: true }).decode(await new Blob(parts).arrayBuffer())
+  let text = new TextDecoder('utf-8', { fatal: !partial }).decode(await new Blob(parts).arrayBuffer())
+  if (partial) text = text.slice(0, Math.max(0, text.lastIndexOf('\n\n')))
+  return { text, partial }
 }
 
 // 链接里只放成就本身：AI 前后说的话不带。清单里的代码网页自己查得到，也不带
@@ -833,7 +856,7 @@ function lean() {
 }
 
 // ---- 明文链接。各家聊天软件会把它编码成不同的样子，AI 也会写错：能读的都读出来，坏的一条只影响自己
-const KEYS = {"forgot-password":"sqx1q9atm2rrr3xhxuvh625cgrcs7k2cgjt3qy9tyav","verify-mail":"sqx1qtquk4dmkufdyr22f3k5znewaqcchgfjpz2a69v","keys":"sqx1qg46zv62nkmldydlwpfhjr8srz4lzf0thwaf7he","recover-account":"sqx1qh84yq6ffxx2v8flzdf5clvp8tavyexy7w8l758","globe":"sqx1qkd296nwzaetherlquevwsn3xaqx9w09ju3hkez","unread":"sqx1q0ppvtytd4q3ryzf4xsj55aell5njx4kmq8k4zw","drafts":"sqx1qe844jme6gg32h558ard588dw439lxfwmfsy5kk","night-call":"sqx1q66lxrzpkh6j8qg04v8jyuzy729evmp43yw3sgu","free-trial":"sqx1qx00te5d2yhlj9080h2g0zu699hzvq7aw5vr9dr","membership":"sqx1q22g7cxgk9a5eckfz5g4986cshq2l88jw7x6r0j","upgrade":"sqx1qn5wzurmsuh5qc9lh3eh3neyaeu0q70svxpzvvf","drumstick":"sqx1qeaa2drte2j808kqee2gf872dwcuv9qx9jx404k","missed-delivery":"sqx1qk8lxc0379tlk5q3vj0fwn876dq9dg7xt2g8s3h","unboxing":"sqx1q74ata48vd5ua8vugnun84dp9gj9z2n6mveq92g","taxi-refund":"sqx1qnhns5v768tzxtcexaps7ltq3tk6e3m5g6u9ft8","holy-takeaway":"sqx1q67sxfwxxstt8lyhc5dnrrtwr7sq6zlmvxxupv2","two-apps":"sqx1q5t2lmxdreh80dn443c97y3xcjel94h8qkqasgz","hot-wok":"sqx1qc64fh9vgp22xfzznjnymcuvjjn70mx906cmkjh","food-series":"sqx1q3xt0nn4eye66tx6lqkxh5wesrnvccqa6c68f46","heat":"sqx1qpnz75kryg05wlypr9t97u39929mykewx6avgld","night-stall":"sqx1qrx9lyc0u5sa7sljt0nzplch6n2crgxnh0vgfc2","dusty-pot":"sqx1qnm6q7dp3ptj3ry7uwvj7hla6ahtf3hrjruvku4","plan-b":"sqx1q8pn5zmfywe4n4zfr3ptxkfs33yvtu95lq6lsx5","odd-preorder":"sqx1q369093ltvj58rc8nwy4jqpmk5k0ckska8x8eea","quick-fingers":"sqx1qmt3fmejx86wn8qc4edxxwlvaxarcqjt836zpye","boomerang":"sqx1qclaw0cevxrnq6kqpsh45sptc7t92d9cvql5ngr","night-spend":"sqx1q8eqh2n3mzfrhm5p495mhytgwc2777md5kxmt5s","free-king":"sqx1q3p3fuxe3fj8ta93y0tmse8m3pg5y845mfelqv3","currencies":"sqx1q2fustvd8ltu95hqk7e4l665qqzjseyx34xt0dz","launch-day":"sqx1qj05p9ty3knkkyqm2z8ds794gg5mszusxc9dyl7","three-consoles":"sqx1qv53fwfvus3p70jw5zp7jtcs8rsqdxpt2czpaug","night-cart":"sqx1qsttjxqe0ehud238mwtsudycjrsluf7l5ktxfk9","dancer":"sqx1qfwdyw68l2nk8pj0cjxsmdaxhu0ezsq642h0g32","sword":"sqx1qztcfx4mkwq0gxf8aje7u7k7pl868mr3ddxajt8","twice":"sqx1qmq705ls3fnq4pyf44rvekwzmt7h9zar43v6uyc","freebies":"sqx1qy33yeap73yx4wpjewvt2m5rn4yyfqchf2z239y","game-break":"sqx1qqzuzvh6fh29sccz27909r2f8zqu7h4wrzkrh7z","priciest":"sqx1qhgldn4v7qc5ek623n6gmpe56aww5zg7m8tft6v","other-region":"sqx1qd48s6j37d0shkjp4l6gjwn7cmh6sct2dj0ydm6","bonsai":"sqx1q7pvn8d3fyrney3cvnc75fmwnm00f4jqveqhnng","wishlist-ghost":"sqx1qh0x7k8dtsllej942dd8vfpmdqsj55xdpy8cq6y","wizard-mail":"sqx1q2y4n8cw8hyhqua4vh6nj2l9200pafpuddtv88a","price-letter":"sqx1q473n0gz6g8vh4uqv86pj20ft3j83vaqqhezr74","binoculars":"sqx1q5hus80zy9la8qsgqsxugl2345lq0wantvulw35","long-wishlist":"sqx1q3m6lf5mgaswpesxfh36jgz3j0wrmqlykzxm66z","next-time":"sqx1qddalx0zgv948v846t82r80sc7z3et6atsyq9l7","white-cliffs":"sqx1qg3xmvuzl7wvgw2wgk46ys3uq0u93jjg4cke05n","beach-huts":"sqx1qkyss3uu8q90zs4wc589y44nlrqqhnjr79qdyel","last-minute":"sqx1qhpfuzk6h7jv785jf3yq53ejnyc20dluk9f7fwe","new-year":"sqx1qwq5rckak58kqs5cq57pykcmfxekeadr325mv99","split-ticket":"sqx1qcs862c4wmv7exxul788p6yzf9u979p72egk004","same-place":"sqx1qg8z6zxpdjwqhq6qjse0z35d2z4ufcvenm5chjf","train-tickets":"sqx1q86dasvya6f5e7kjap83yq9hq7keyt5k0vk7j09","airport-train":"sqx1qhgxpuacy69yzcyc8amn28809jthhw74fe8utcn","alarm":"sqx1qwh6xamtmuvkm2pk4fqpnj7kvm7ycykwf3jxndq","suitcase":"sqx1qdmhhjnv0gkvymed24yx2cyz2uesluyndgn5939","flight":"sqx1q8yuxj3zfhvyut4mcf7n7y3xc5g8fwrg4y8aw33","calendar":"sqx1q794pysk7y28m3v6rsusnydlehulkk8u4q6w7fu","hourglass":"sqx1qtl5ehkr6qcmuduua4g4vs5060yaesvw8r6ee6c","place":"sqx1qzj97vaetmendqns0ghg5dcmtnms7jl9jwe24p8","newsletter":"sqx1qmha0gkzvffkdzt2nwq5zmkdu37nwpk0k4hsf4l","rain":"sqx1qe76xfkhxnwm9kk9ecgeytx3x0tf96prc8pnp00","home":"sqx1q97nsmleu4d37knh79dktgv904mt4tjtr60ec3u","savings":"sqx1qmghmdns3da4a335ygapga4yqap7qj9c0lk4q06","passport":"sqx1qx4ts4cqy9qk92v8s93uxytlsuc7yrl29yux7cp","search":"sqx1qrr75krpqnx4dtw7r95zr6mj5tzkzam97m5uu4k","job-hunt":"sqx1q6v6zk6l9dlp0stsqxwjzkz23vfnl6xtv533tlh","ice-skate":"sqx1q0mt702l6jlxsrexc3qs505arkzme8xv0uvslul","birthday":"sqx1qw6vs6cl0qyrk40f5j7yvva5uw68lm283k7urm0","year-review":"sqx1q4vmk3nsusq78sx5mmu8z28qcvj0v3a7p8nlg52"} // 清单里每条的图 → 代码，由 site/build.py 从 ideas.md 填进来
+const KEYS = {"forgot-password":["sqx1q9atm2rrr3xhxuvh625cgrcs7k2cgjt3qy9tyav","rare","忘记密码大师","「忘记密码」比密码本身还熟。","Forgot-Password Master","You know the reset page by heart."],"verify-mail":["sqx1qtquk4dmkufdyr22f3k5znewaqcchgfjpz2a69v","rare","验证邮件收藏家","账号开得是真勤快。","Serial Signer-Upper","You never met a sign-up form you didn't like."],"keys":["sqx1qg46zv62nkmldydlwpfhjr8srz4lzf0thwaf7he","rare","两分钟热度的密码","改完就忘，忘了再改。"],"recover-account":["sqx1qh84yq6ffxx2v8flzdf5clvp8tavyexy7w8l758","epic","先把账号找回来","十几分钟，从忘记密码到下单。"],"globe":["sqx1qkd296nwzaetherlquevwsn3xaqx9w09ju3hkez","epic","环球旅行家","账号去过的国家比你多。"],"unread":["sqx1q0ppvtytd4q3ryzf4xsj55aell5njx4kmq8k4zw","legendary","一千封未读","小红点早就放弃你了。","A Thousand Unread","The red badge gave up on you long ago."],"drafts":["sqx1qe844jme6gg32h558ard588dw439lxfwmfsy5kk","common","草稿箱收藏家","有些话，写完就算说过了。","Things Left Unsent","Writing it down counted as saying it."],"night-call":["sqx1q66lxrzpkh6j8qg04v8jyuzy729evmp43yw3sgu","encounter","午夜客服","客服睡了，你没有。","Midnight Support Ticket","Support was asleep. You weren't."],"free-trial":["sqx1qx00te5d2yhlj9080h2g0zu699hzvq7aw5vr9dr","common","试用期常客","永远在试用，从来不转正。","Forever on Trial","Always trying. Never buying."],"membership":["sqx1q22g7cxgk9a5eckfz5g4986cshq2l88jw7x6r0j","rare","一英镑会员收藏家","便宜是用来叠的。"],"upgrade":["sqx1qn5wzurmsuh5qc9lh3eh3neyaeu0q70svxpzvvf","rare","一周就升级","试用期还没过，就转正了。"],"drumstick":["sqx1qeaa2drte2j808kqee2gf872dwcuv9qx9jx404k","common","会员费刚付完就开吃","会员费要当天吃回来。","Straight to Dinner","Breaking even couldn't wait."],"missed-delivery":["sqx1qk8lxc0379tlk5q3vj0fwn876dq9dg7xt2g8s3h","common","人不在家","快递员比你更清楚你什么时候出门。","Nobody Home","The courier knows your schedule better than you do."],"unboxing":["sqx1q74ata48vd5ua8vugnun84dp9gj9z2n6mveq92g","encounter","十分钟开验","质检部门效率很高。","Ten-Minute Inspection","Quality control does not sleep."],"taxi-refund":["sqx1qnhns5v768tzxtcexaps7ltq3tk6e3m5g6u9ft8","encounter","车费追回者","每一分钱都有它的尊严。","Fare's Fair","Every penny has its dignity."],"holy-takeaway":["sqx1q67sxfwxxstt8lyhc5dnrrtwr7sq6zlmvxxupv2","legendary","周五外卖教·虔诚信徒","周五中午是一种信仰。","Church of Friday Takeaway","Services are held weekly, around lunchtime."],"two-apps":["sqx1q5t2lmxdreh80dn443c97y3xcjel94h8qkqasgz","epic","双平台外卖大师","哪家骑手快，你心里有数。"],"hot-wok":["sqx1qc64fh9vgp22xfzznjnymcuvjjn70mx906cmkjh","rare","某家店的 VIP","老板应该认得你的地址了。","Regular of the Month","They could deliver to you blindfolded."],"food-series":["sqx1q3xt0nn4eye66tx6lqkxh5wesrnvccqa6c68f46","rare","外卖连续剧","每周五准时更新。","Takeaway, the Series","New episode every Friday."],"heat":["sqx1qpnz75kryg05wlypr9t97u39929mykewx6avgld","rare","高温逃避者","出门是不可能出门的。"],"night-stall":["sqx1qrx9lyc0u5sa7sljt0nzplch6n2crgxnh0vgfc2","epic","宵夜之王","胃不知道现在几点。"],"dusty-pot":["sqx1qnm6q7dp3ptj3ry7uwvj7hla6ahtf3hrjruvku4","rare","外卖依存症","厨房以为你搬走了。"],"plan-b":["sqx1q8pn5zmfywe4n4zfr3ptxkfs33yvtu95lq6lsx5","epic","被拒了第二天就换一家","这扇门关了，隔壁开着。","Rejected, Then Rebooked","One door closed. You tried the shop next door."],"odd-preorder":["sqx1q369093ltvj58rc8nwy4jqpmk5k0ckska8x8eea","rare","奇怪的预订","说不清用处，但是想要。"],"quick-fingers":["sqx1qmt3fmejx86wn8qc4edxxwlvaxarcqjt836zpye","common","手快连下两单","手比脑子快。"],"boomerang":["sqx1qclaw0cevxrnq6kqpsh45sptc7t92d9cvql5ngr","common","退货也是一种购物","拥有过，就够了。"],"night-spend":["sqx1q8eqh2n3mzfrhm5p495mhytgwc2777md5kxmt5s","rare","半夜的你很大方","白天的你会替夜里的你还钱。"],"free-king":["sqx1q3p3fuxe3fj8ta93y0tmse8m3pg5y845mfelqv3","legendary","白嫖之王","喜加一是一种生活态度。","Patron of Free Games","Your library is huge. Your spending isn't."],"currencies":["sqx1q2fustvd8ltu95hqk7e4l665qqzjseyx34xt0dz","legendary","多币战士","你的钱包比护照走得还远。"],"launch-day":["sqx1qj05p9ty3knkkyqm2z8ds794gg5mszusxc9dyl7","epic","首发 48 小时","机器还没捂热，游戏库先满了。"],"three-consoles":["sqx1qv53fwfvus3p70jw5zp7jtcs8rsqdxpt2czpaug","epic","一周三个阵营","主机大战，你全都站了。"],"night-cart":["sqx1qsttjxqe0ehud238mwtsudycjrsluf7l5ktxfk9","rare","午夜购物车","夜里的你比白天的你大方。"],"dancer":["sqx1qfwdyw68l2nk8pj0cjxsmdaxhu0ezsq642h0g32","rare","跨国会员","会员卡不分国界。"],"sword":["sqx1qztcfx4mkwq0gxf8aje7u7k7pl868mr3ddxajt8","rare","几块钱的大作","比一杯咖啡还便宜。"],"twice":["sqx1qmq705ls3fnq4pyf44rvekwzmt7h9zar43v6uyc","common","领了两次","第一次是缘分，第二次是升级版。"],"freebies":["sqx1qy33yeap73yx4wpjewvt2m5rn4yyfqchf2z239y","common","一分钟领三款","手速比网速快。"],"game-break":["sqx1qqzuzvh6fh29sccz27909r2f8zqu7h4wrzkrh7z","common","三年没买游戏","游戏没变，是生活变了。","Three-Year Pause","The games didn't change. Your evenings did."],"priciest":["sqx1qhgldn4v7qc5ek623n6gmpe56aww5zg7m8tft6v","common","最贵的一张收据","那天你没在看价格，在看未来。"],"other-region":["sqx1qd48s6j37d0shkjp4l6gjwn7cmh6sct2dj0ydm6","legendary","外区特派员","地图上的距离不算距离。"],"bonsai":["sqx1q7pvn8d3fyrney3cvnc75fmwnm00f4jqveqhnng","common","佛系小众游戏收藏家","不追大作，只要安静。"],"wishlist-ghost":["sqx1qh0x7k8dtsllej942dd8vfpmdqsj55xdpy8cq6y","legendary","愿望单幽灵","它不知道你已经有了。","Wishlist Ghost","It doesn't know you already moved on."],"wizard-mail":["sqx1q2y4n8cw8hyhqua4vh6nj2l9200pafpuddtv88a","legendary","到手了还在推销","它不知道你已经是自己人了。","Already Yours, Still on Sale","You're in the club. They keep sending flyers."],"price-letter":["sqx1q473n0gz6g8vh4uqv86pj20ft3j83vaqqhezr74","legendary","降价也不买","它在等你，你在等更低。","Not Cheap Enough","It's waiting for you. You're waiting for lower."],"binoculars":["sqx1q5hus80zy9la8qsgqsxugl2345lq0wantvulw35","epic","自动观望","观望也是一种玩法。"],"long-wishlist":["sqx1q3m6lf5mgaswpesxfh36jgz3j0wrmqlykzxm66z","epic","愿望单比钱包长","愿望单是无限的，钱包不是。"],"next-time":["sqx1qddalx0zgv948v846t82r80sc7z3et6atsyq9l7","rare","下次一定","下次，一定。"],"white-cliffs":["sqx1qg3xmvuzl7wvgw2wgk46ys3uq0u93jjg4cke05n","rare","周六逃离城市","周六是用来逃跑的。","Saturday Escape Artist","Saturdays are for leaving."],"beach-huts":["sqx1qkyss3uu8q90zs4wc589y44nlrqqhnjr79qdyel","epic","海边打卡","海风是周末的标配。"],"last-minute":["sqx1qhpfuzk6h7jv785jf3yq53ejnyc20dluk9f7fwe","rare","最后一分钟上车","时间刚刚好，心跳也刚刚好。","Last-Minute Boarding","Perfect timing, terrible for the heart."],"new-year":["sqx1qwq5rckak58kqs5cq57pykcmfxekeadr325mv99","rare","跨年一日游","新年是在路上迎来的。"],"split-ticket":["sqx1qcs862c4wmv7exxul788p6yzf9u979p72egk004","common","拆票狂人","一张票拆成三张，钱省下来了，脑子累了。"],"same-place":["sqx1qg8z6zxpdjwqhq6qjse0z35d2z4ufcvenm5chjf","rare","又是这里","再去就该办居住证了。","Here Again","One more visit and you owe them rent."],"train-tickets":["sqx1q86dasvya6f5e7kjap83yq9hq7keyt5k0vk7j09","legendary","四十个站名","报站员的词你都会背了。"],"airport-train":["sqx1qhgxpuacy69yzcyc8amn28809jthhw74fe8utcn","rare","机场常客","有一半的旅行是在去机场的路上。"],"alarm":["sqx1qwh6xamtmuvkm2pk4fqpnj7kvm7ycykwf3jxndq","epic","早班机受害者","票是便宜的，闹钟是凌晨三点的。","Red-Eye Bargain Hunter","The ticket was cheap. The 3 a.m. alarm wasn't."],"suitcase":["sqx1qdmhhjnv0gkvymed24yx2cyz2uesluyndgn5939","epic","说走就走","行李是在脑子里收的。","Packed in Your Head","Booked today, boarding tomorrow."],"flight":["sqx1q8yuxj3zfhvyut4mcf7n7y3xc5g8fwrg4y8aw33","legendary","一日跨国","出国一趟，晚饭回家吃。","Abroad, Back by Dinner","You crossed a border and slept in your own bed."],"calendar":["sqx1q794pysk7y28m3v6rsusnydlehulkk8u4q6w7fu","epic","还没出发先换三家","人还没出发，酒店已经换了三家。","Three Hotels Before Takeoff","The trip hadn't started. The indecision had."],"hourglass":["sqx1qtl5ehkr6qcmuduua4g4vs5060yaesvw8r6ee6c","rare","延误收藏家","候车厅的椅子你都试坐过。","Delay Collector","You have a favourite seat in every waiting room."],"place":["sqx1qzj97vaetmendqns0ghg5dcmtnms7jl9jwe24p8","rare","订了，没去","差点去过的地方，也算见过世面。","Almost Been There","A well-travelled person, in theory."],"newsletter":["sqx1qmha0gkzvffkdzt2nwq5zmkdu37nwpk0k4hsf4l","common","一晚情分","你住了一晚，它惦记了一个月。","One-Night Stay","You checked out. They never did."],"rain":["sqx1qe76xfkhxnwm9kk9ecgeytx3x0tf96prc8pnp00","encounter","自带雨水","天气预报可以参考你的订单。","Brings the Rain","Forecasters could just check your bookings."],"home":["sqx1q97nsmleu4d37knh79dktgv904mt4tjtr60ec3u","rare","同城住遍","再住下去就该租房了。"],"savings":["sqx1qmghmdns3da4a335ygapga4yqap7qj9c0lk4q06","encounter","晚点有价","等的那三小时，终于有了价格。"],"passport":["sqx1qx4ts4cqy9qk92v8s93uxytlsuc7yrl29yux7cp","legendary","护照很忙","护照比你本人更有见识。"],"search":["sqx1qrr75krpqnx4dtw7r95zr6mj5tzkzam97m5uu4k","epic","机票观望团","目的地还在原地等你。"],"job-hunt":["sqx1q6v6zk6l9dlp0stsqxwjzkz23vfnl6xtv533tlh","rare","海投选手","海投也是一种手艺。"],"ice-skate":["sqx1q0mt702l6jlxsrexc3qs505arkzme8xv0uvslul","encounter","大人的童话","童心不用年龄证明。"],"birthday":["sqx1qw6vs6cl0qyrk40f5j7yvva5uw68lm283k7urm0","rare","一年过两次生日","多过一次，不算老。","Two Birthdays a Year","Celebrated twice. Aged once."],"year-review":["sqx1q4vmk3nsusq78sx5mmu8z28qcvj0v3a7p8nlg52","common","年度回顾收件人","一年玩了什么，它比你记得清楚。"]} // 清单里每条的图 → [代码, 品阶, 中文名, 中文那句话, 英文名, 英文那句话]，由 site/build.py 从 ideas.md 填进来
 function decode(text) {
   // 只还原合法的 %XX，「38%」这种照原样留着；有的软件会编码两遍
   const once = s => s.replace(/(?:%[0-9a-f]{2})+/gi, run => {
@@ -844,6 +867,26 @@ function decode(text) {
   text = once(text)
   return /(?:%[0-9a-f]{2}){2}/i.test(text) ? once(text) : text
 }
+// 方括号和换行有特别的意思，不让内容带进来
+const flat = s => s.replace(/[\r\n_]+/g, ' ').replace(/[\uFFFD\p{Cc}]/gu, '').replace(/【/g, '〔').replace(/】/g, '〕').replace(/\[/g, '〔').replace(/\]/g, '〕').replace(/\s+/g, ' ').trim()
+/// &n= 这样写明的五段。清单里的可以只写图和发现，其余照清单补
+function fields(one, code) {
+  const got = {}
+  one.split(/&(?=[nrfp]=)/i).forEach((s, i) => { got[i ? s[0].toLowerCase() : 'a'] = flat(i ? s.slice(2) : s) })
+  const idea = Object.hasOwn(KEYS, got.a.toLowerCase()) ? KEYS[got.a.toLowerCase()] : []
+  const at = code === 'zh-Hans' || !idea[4] ? 2 : 4
+  if (!got.f) return null
+  return [got.a, got.n || idea[at] || '', Object.hasOwn(RARITY, (got.r ?? '').toLowerCase()) ? got.r : idea[1] ?? 'common', got.f, got.p || idea[at + 1] || '']
+}
+/// 从聊天里复制出来、丢了 ~ 的：靠图的键、品阶的词和第一个句号重新分开
+function glued(one) {
+  const key = Object.keys(ART).filter(k => one.startsWith(k)).sort((a, b) => b.length - a.length)[0] ?? one.match(EMOJI)?.[0] ?? ''
+  const rest = one.slice(key.length), word = rest.match(GLUED)
+  if (!word) return null
+  const [, fact, punch] = word[3].match(/^(.*?(?:[。！？]|[.!?](?=\s|\p{Lu})))(.*)$/u) ?? [, word[3], '']
+  return [key, word[1], word[2], fact, punch].map(s => s.trim())
+}
+const GLUED = new RegExp(`^(.{1,50}?)(${Object.keys(RARITY).sort((a, b) => b.length - a.length).join('|')})(.+)$`, 'iu')
 function readPlain(hash) {
   if (hash.length > MAX.link) return null
   let body = decode(hash).replace(/&amp;/gi, '&').replace(/\\(?=[^\w\s])|\\(?=_)/g, '')
@@ -851,13 +894,12 @@ function readPlain(hash) {
   body = body.replace(whole ? /&end\W*$/i : /(?:&a?|%[0-9a-f]?)$/i, '')
   // 说好了空格写成 _；习惯写成 + 的也认，「1+1」不动
   if (!/[_\s]/.test(body)) body = body.replace(/(?<=[\p{L}\p{P}\d])\+(?=\p{L})|(?<=[\p{L}\p{P}])\+(?=\d)/gu, ' ')
-  const [head, ...list] = body.split(/&a=/i)
-  // 方括号和换行有特别的意思，不让内容带进来
-  const flat = s => s.replace(/[\r\n_]+/g, ' ').replace(/[\uFFFD\p{Cc}]/gu, '').replace(/【/g, '〔').replace(/】/g, '〕').replace(/\[/g, '〔').replace(/\]/g, '〕').replace(/\s+/g, ' ').trim()
+  const [head, ...list] = body.split(/&a=/i), code = known(flat(head))
   let lost = 0
   const out = []
   for (const one of list.slice(0, MAX.eggs)) {
-    const parts = one.split('~').map(flat)
+    const named = /&[nrfp]=/i.test(one), parts = named ? fields(one, code) : one.includes('~') ? one.split('~').map(flat) : glued(flat(one))
+    if (!parts) { lost++; continue }
     const at = parts.findIndex((p, i) => i < 3 && Object.hasOwn(RARITY, p.toLowerCase()))
     // 品阶前面是图和名字，后面是发现和那句话
     const before = at < 0 ? parts.slice(0, 2) : parts.slice(0, at), after = (at < 0 ? parts.slice(2) : parts.slice(at + 1)).filter(Boolean)
@@ -868,26 +910,38 @@ function readPlain(hash) {
     const emoji = (art ? ART[art].emoji.match(EMOJI)?.[0] : key.match(EMOJI)?.[0]) ?? ''
     // 内容里碰巧像标题的（末尾写着品阶），去掉括号，免得多出一枚
     const line = s => (HEAD.test(clean(s)) ? s.replace(/[()（）]/g, ' ') : s).slice(0, MAX.line)
-    out.push(`${name.match(EMOJI) ? '' : emoji + ' '}${name.slice(0, 50)}【${at < 0 ? 'Common' : parts[at]}】${art ? `[图:${art}]` : ''}${art && KEYS[art] ? `[码:${KEYS[art]}]` : ''}\n${after.slice(0, 2).map(line).join('\n')}`)
+    out.push(`${name.match(EMOJI) ? '' : emoji + ' '}${name.slice(0, 50)}【${at < 0 ? 'Common' : parts[at]}】${art ? `[图:${art}]` : ''}${art && KEYS[art] ? `[码:${KEYS[art][0]}]` : ''}\n${after.slice(0, 2).map(line).join('\n')}`)
   }
-  const code = known(flat(head))
   return { text: (code ? `[lang:${code}]\n` : '') + out.join('\n\n'), partial: !whole || lost > 0 }
 }
 const tidy = text => text.split(/\r?\n/).map(line => line.slice(0, MAX.line)).join('\n')
 
+/// 从网址或粘贴的文字里找出链接带的内容。后面多粘了括号之类的不要紧
+async function readLink(text) {
+  const link = text.match(/#([czt])=(.*)$/s)
+  if (!link) return null
+  const got = link[1] === 't' ? readPlain(link[2]) : await unpack(link[1], link[2].match(link[1] === 'c' ? /^[A-Za-z0-9]*/ : /^[\w-]*/)[0])
+  return got && { ...got, text: tidy(got.text) }
+}
+function reveal(got) {
+  if (!got || parse(got.text).found.length > MAX.eggs || !show(got.text)) return false
+  gap.hidden = !got.partial
+  return true
+}
 async function begin() {
-  const code = location.hash.match(/^#z=(.*)$/)?.[1]
-  const written = location.hash.match(/^#t=(.*)$/s)?.[1]
-  let text = null, broken = false
-  if (code) try { text = tidy(await unpack(code)) } catch { broken = true }
-  else if (written != null) {
-    const got = readPlain(written)
-    if (got && show(got.text)) { gap.hidden = !got.partial; return }
-    broken = true
-  } else try { text = sessionStorage.getItem('sqx-text') } catch {}
-  if (text && parse(text).found.length <= MAX.eggs && show(text)) return
+  const linked = /^#[czt]=/.test(location.hash)
+  if (linked) { if (reveal(await readLink(location.hash).catch(() => null))) return }
+  else {
+    let text = null
+    try { text = sessionStorage.getItem('sqx-text') } catch {}
+    if (text && await take(text)) return
+  }
   await ask()
-  if (broken || (code && text)) $('wrong').textContent = T.broken
+  if (linked) $('wrong').textContent = T.broken
+}
+/// 粘贴进来的：先当成就文字认，认不出再看是不是粘了链接
+async function take(text) {
+  return show(text) || reveal(await readLink(text).catch(() => null))
 }
 
 const gap = make('p'); gap.id = 'gap'; gap.hidden = true; $('result').prepend(gap)
@@ -895,7 +949,7 @@ const tools = make('div'), link = make('button', 'cap tinted'), note = make('p')
 tools.id = 'tools'; tools.append(link, note)
 document.querySelector('footer').before(tools)
 link.onclick = async () => {
-  const url = HOME + '#z=' + await pack(lean())
+  const url = HOME + '#c=' + await pack(lean())
   await toClipboard(url, link, 'link')
   tell(url.length > LONG)
 }
@@ -921,9 +975,9 @@ const baseSpeak = speak, baseAsk = ask, baseShow = show
 speak = code => { baseSpeak(code); prompt.textContent = T.copyPrompt; link.textContent = T.link; gap.textContent = T.partial }
 ask = async () => { tools.hidden = true; await baseAsk() }
 show = text => { gap.hidden = true; const ok = baseShow(text); if (ok) tell(false); tools.hidden = !ok || !('CompressionStream' in window); return ok }
-$('make').onclick = () => {
+$('make').onclick = async () => {
   const text = $('input').value
-  if (!show(text)) { $('wrong').textContent = T.wrong; return }
+  if (!await take(text)) { $('wrong').textContent = T.wrong; return }
   // 刷新还在；关掉这个标签页就没了
   try { sessionStorage.setItem('sqx-text', text) } catch {}
 }

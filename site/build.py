@@ -61,10 +61,13 @@ end = html.index('</script>', begin)
 fonts = re.search(r'Promise\.all\((\[.*?\])\.map', html[begin:end])[1]
 html = html[:begin] + 'const FONTS = %s\n' % fonts + html[end:]
 rows = [[c.strip(' `') for c in line.strip('|').split('|')] for line in read(ROOT, 'email-achievements', 'references', 'ideas.md').splitlines() if line.startswith('|') and 'sqx1q' in line]
-keys = {row[4]: row[5] for row in rows}
+ideas = read(ROOT, 'email-achievements', 'references', 'ideas.md')
+english = {m[1]: [m[2], m[3]] for m in re.finditer(r'^\| `([\w-]+)` \| [^|]+ \| ([^|]+) \| ([^|]+) \|$', ideas, re.M)}
+# 图 → 代码、品阶、中文名、中文那句话，有英文的再加两项
+keys = {row[4]: [row[5], row[3], row[0].removeprefix('★ '), row[2], *english.get(row[4], [])] for row in rows}
 if len(keys) != len(rows) or not set(keys) <= set(art):
     raise SystemExit('ideas.md 里的图重复了，或者 cards.html 里没有')
-site = read(HERE, 'site.js').replace('const KEYS = {}', 'const KEYS = ' + json.dumps(keys, separators=(',', ':')))
+site = read(HERE, 'site.js').replace('const KEYS = {}', 'const KEYS = ' + json.dumps(keys, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
 swap('</body>', '<script>\n%s</script>\n</body>' % site)
 swap('</head>', '''<style>
 #pasteArt { zoom: .72; }

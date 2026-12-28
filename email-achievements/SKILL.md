@@ -179,21 +179,45 @@ description: 从用户自己的邮箱里挖出好笑又真实的人生成就，�
 
 默认就这么交付：**先给一个点开就能看的链接，下面再放一个代码块**，里面是全部成就，按「输出」的格式写，每枚带上 `[图:…]` 和清单里的代码。推荐语和说明写在代码块外面。告诉用户：链接打不开，或者想看全部，就把代码块粘贴到 <https://irrwood.github.io/SideQuestX-Skill/>。
 
-**能运行脚本**：把全部成就存成 `achievements.txt`，运行 `python3 scripts/make_cards.py achievements.txt --link --lang zh-Hans`，把打印出来的链接写成 `[打开我的邮箱成就](链接)`。最多带最前面 30 枚。`#z=` 开头的链接只能由脚本做，不要自己拼。
+**整条链接只能有英文字母、数字和网址符号，不能直接出现中文、emoji、空格或 `~`。** 有的聊天软件（比如 Muse）不认 `[文字](链接)`，只把网址变蓝，遇到中文逗号就断开；`~` 会被当成排版吃掉。
 
-**不能运行脚本**：自己照下面写，最多放最前面 **20 枚**。
+### 能运行代码（Python 就行）
+
+**先试这个办法**，不用下载任何文件。把 `[lang:zh-Hans]`（换成用户的语言）写在第一行，下面是全部成就，按「输出」的格式，每枚之间空一行，存成 `achievements.txt`，再运行：
+
+```python
+import zlib
+top, text = 30, open('achievements.txt', encoding='utf-8').read().strip()
+z = zlib.compressobj(9, zlib.DEFLATED, -15)
+data = z.compress('\n\n'.join(text.split('\n\n')[:top]).encode()) + z.flush()
+abc = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+link = 'https://irrwood.github.io/SideQuestX-Skill/#c='
+for i in range(0, len(data), 8):
+    n = int.from_bytes(data[i:i + 8], 'big')
+    width = (0, 2, 3, 5, 6, 7, 9, 10, 11)[len(data[i:i + 8])]
+    link += ''.join(abc[n // 62 ** k % 62] for k in reversed(range(width)))
+print('[打开我的邮箱成就](' + link + ')')
+```
+
+把打印出来的那一行**原样**给用户，一个字符都不要改，也不要放进代码块。链接只带最前面 30 枚。`#c=` 只能由代码算出来，不要自己拼。已经下载了脚本的，用 `python3 scripts/make_cards.py achievements.txt --link --lang zh-Hans` 也一样。
+
+### 不能运行代码
+
+自己写 `#t=` 链接。中文、日文、韩文、俄文**最多放最前面 10 枚**，英文等拉丁字母的最多 20 枚。
 
 ```
-[打开我的邮箱成就](https://irrwood.github.io/SideQuestX-Skill/#t=zh-Hans&a=forgot-password~忘记密码大师~稀有~38封重置密码的邮件，最早一封在2016年。~「忘记密码」比密码本身还熟。&a=🧾~退货专业户~奇遇~买了12件，退了11件。~试衣间开在了家里。&end)
-[Open my inbox achievements](https://irrwood.github.io/SideQuestX-Skill/#t=en&a=forgot-password~Forgot_Password_Master~Rare~38_reset_emails,_the_first_in_2016.~You_know_the_button_better_than_the_password.&end)
+[打开我的邮箱成就](https://irrwood.github.io/SideQuestX-Skill/#t=zh-Hans&a=forgot-password&f=38%E5%B0%81%E9%87%8D%E7%BD%AE%E5%AF%86%E7%A0%81%E7%9A%84%E9%82%AE%E4%BB%B6&a=%F0%9F%A7%BE&n=%E9%80%80%E8%B4%A7%E4%B8%93%E4%B8%9A%E6%88%B7&r=Encounter&f=%E4%B9%B012%E4%BB%B6%E9%80%8011%E4%BB%B6&p=%E8%AF%95%E8%A1%A3%E9%97%B4%E5%BC%80%E5%9C%A8%E5%AE%B6%E9%87%8C&end)
+[Open my inbox achievements](https://irrwood.github.io/SideQuestX-Skill/#t=en&a=forgot-password&f=38_reset_emails,_the_first_in_2016.&a=%F0%9F%A7%BE&n=Professional_Returner&r=Encounter&f=Bought_12,_returned_11.&p=The_fitting_room_moved_in.&end)
 ```
 
-- `#t=` 后面是语言代码。每枚以 `&a=` 开头，依次是 `图~名字~品阶~发现~那句话`，中间用 `~` 隔开；全部写完加 `&end`。
-- **图**：从清单里来的，写清单里的图，比如 `forgot-password`，网页会自己补上代码；自己新想的，写一个贴切的 emoji。
-- **整条链接里不能有空格和换行**，空格写成 `_`。
-- 内容里不要用半角括号 `( )`、尖括号 `< >`、`~` 和 `\`。中文用全角括号。其他标点、中文、emoji 照常写，不用转成 `%E5` 那种编码。
-- 一定要写成 `[文字](链接)`，不要直接贴网址，也不要放进代码块：中文网址直接贴出来会断开。
-- 写完检查一遍：每枚都是 5 段，`&a=` 的个数和成就数一样，结尾有 `&end`。
+上面中文那条写的是「38封重置密码的邮件」和「🧾 退货专业户，买12件退11件，试衣间开在家里」。
+
+- `#t=` 后面是语言代码；每枚以 `&a=` 开头；全部写完加 `&end`。
+- `&a=` 图：从清单里来的写清单里的图，比如 `forgot-password`；自己新想的写一个 emoji，要编码。
+- `&n=` 名字，`&r=` 品阶（用英文 Common、Rare、Encounter、Epic、Legendary、Mythic），`&f=` 发现，`&p=` 那句话。
+- **从清单里来的，能省就省**：简体中文只写 `&a=` 和 `&f=`，名字、品阶和那句话网页会补上；英文的 ★ 也一样。改过的才写。别的语言五样都写。
+- **编码**：英文字母、数字和 `, . : ; ' ! -` 照写；空格写成 `_`；其他的全部写成 UTF-8 的 `%XX`，中文标点、emoji、`&`、`%`、括号、引号也是。发现写短一点。
+- 写完检查：链接里没有一个中文字，`&a=` 的个数和成就数一样，每枚都有 `&f=`，结尾有 `&end`。
 
 链接只带了一部分时，告诉用户一共有几枚、链接里是前几枚。内容放在 `#` 后面，不会发给网站的服务器，但**拿到链接的人都能看到**，把这一点也告诉用户。不要替他发给别人，也不要用缩短网址的服务。
 

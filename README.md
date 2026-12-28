@@ -19,7 +19,7 @@ Don't build a web page. Follow the section "给用户一个链接 / Link" to giv
 
 **2. Tap the link it gives you.** Your cards open right away.
 
-If the link doesn't open, or you have more achievements than it holds (20 to 30), paste the text from the answer into the [generator](https://irrwood.github.io/SideQuestX-Skill/) to see them all.
+If the link doesn't open, or you have more achievements than it holds (10 to 30), paste the text from the answer into the [generator](https://irrwood.github.io/SideQuestX-Skill/) to see them all.
 
 Want another language? Open the generator: it gives you the prompt in the language of your browser, from the 11 built in. For any other language, change "English" in the prompt.
 
@@ -28,7 +28,7 @@ Want another language? Open the generator: it gives you the prompt in the langua
 - **It can't open web pages**: attach [SKILL.md](email-achievements/SKILL.md), [ideas.md](email-achievements/references/ideas.md) and [rules.json](email-achievements/references/rules.json), and replace the first line with "Follow the attached SKILL.md to mine my inbox for achievements."
 - **It can't read your email**: add "You can't see my email, so first give me 8 searches to run. I'll send back the counts and dates."
 - **Claude Code**: add "First install the email-achievements folder into ~/.claude/skills/." After that, "mine my inbox for achievements" is enough.
-- **It gives you a bare address instead of a link**: ask it to "write it as a Markdown link".
+- **The link breaks off halfway**: tell it "The link must not contain spaces, emoji or non-English characters. Redo it as SKILL.md says." Or paste the broken link into the generator as it is.
 - **You want an offline file**: replace the last line with "Make the web page with the skill's own template, assets/cards.html. Don't design your own or change its style. Give me the HTML file."
 
 ### Follow-ups
